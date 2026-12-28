@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: leafdraft
+      POSTGRES_PASSWORD: "${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD}"
+      LEAFDRAFT_DB_PASSWORD: "${LEAFDRAFT_DB_PASSWORD:?set LEAFDRAFT_DB_PASSWORD}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/init-database.sh:/docker-entrypoint-initdb.d/10-leafdraft.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d leafdraft"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: { context: ., target: api }
+    command: ["node", "apps/migrate.mjs"]
+    environment:
+      DATABASE_URL: "postgresql://leafdraft:${LEAFDRAFT_DB_PASSWORD}@db:5432/leafdraft"
+    depends_on:
+      db: { condition: service_healthy }
+  api:
+    build: { context: ., target: api }
+    env_file: [.env.online]
+    environment:
+      DATABASE_URL: "postgresql://leafdraft:${LEAFDRAFT_DB_PASSWORD}@db:5432/leafdraft"
+      API_HOST: 0.0.0.0
+      AI_PROVIDER: api
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+  worker:
+    build: { context: ., target: api }
+    command: ["node", "apps/worker.mjs"]
+    env_file: [.env.online]
+    environment:
+      DATABASE_URL: "postgresql://leafdraft:${LEAFDRAFT_DB_PASSWORD}@db:5432/leafdraft"
+      AI_PROVIDER: api
+      # Only the API signs payment requests and handles encrypted notifications.
+      WECHAT_PRIVATE_KEY: ""
+      WECHAT_API_V3_KEY: ""
+      ALIPAY_PRIVATE_KEY: ""
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+  web:
+    build: { context: ., target: web }
+    environment:
+      LEAFDRAFT_SITE: "${LEAFDRAFT_SITE:?set LEAFDRAFT_SITE}"
+    ports: ["80:80", "443:443"]
+    volumes:
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  pgdata:
+  caddydata:
+  caddyconfig:

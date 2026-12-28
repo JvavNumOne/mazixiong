@@ -1,0 +1,416 @@
+/* Delivery. The viewer, film strip and controls use one playback clock. */
+#inkbear[data-screen] {
+  & .publishTitle .stepTitle:has(.pageSymbol) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  & .publishTitle .stepTitle > span {
+    font-size: 12px;
+    color: #bfb4d5;
+    letter-spacing: 0.035em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .publishTitle .stepTitle > span::before {
+    content: '';
+    width: 1px;
+    height: 13px;
+    background: #ffffff24;
+  }
+  & .publishGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.09fr) minmax(384px, 1fr);
+    gap: 18px;
+  }
+  & .publishViewer .studioPlayer,
+  & .publishReport {
+    height: 100%;
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-radius: var(--rad);
+    box-shadow: var(--soft-shadow);
+  }
+  & .publishViewer .studioPlayer {
+    display: grid;
+    grid-template-rows: auto minmax(338px, 1fr) auto auto;
+    padding: 0;
+  }
+  & .publishViewer .viewerHead,
+  & .publishReport .reportHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & :is(.viewerHead, .reportHead) .inline {
+    gap: 9px;
+  }
+  & :is(.viewerHead, .reportHead) .inline > svg {
+    color: #e0abf8;
+    width: 17px;
+    height: 17px;
+  }
+  & :is(.viewerHead, .reportHead) h2 {
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    font-weight: 590;
+  }
+  & .viewerHead {
+    padding: 16px 19px;
+    border-bottom: 1px solid var(--edge);
+  }
+  & #frameMark {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.025em;
+  }
+  & .viewerHead #frameMark {
+    color: #c7bfd6;
+    font-size: 12px;
+    font-weight: 460;
+    background: none;
+    padding: 0;
+  }
+  & .publishViewer .studioPlayer .screen {
+    height: 100%;
+    aspect-ratio: auto;
+    background:
+      radial-gradient(ellipse at center, #41264255, transparent 74%),
+      radial-gradient(#bda0ff0b 0.9px, transparent 1px) 0 0/12px 12px,
+      #0a0a10;
+  }
+  & .publishViewer .screen .localPlayer {
+    box-shadow: 0 0 40px #05040a66;
+  }
+  & .publishViewer .screen .portrait {
+    border-radius: 0;
+  }
+  & .publishViewer .screen .wide {
+    max-height: 100%;
+    border-radius: 0;
+  }
+  & .publishViewer .playbar {
+    padding: 12px 14px;
+    gap: 6px;
+    background: #15151e;
+    border-bottom: 1px solid var(--hair);
+  }
+  & .publishViewer .playbar .sq {
+    width: 26px;
+    height: 30px;
+    flex: none;
+    color: #e7e2f1;
+  }
+  & .publishViewer .playbar #playerBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f3eafa;
+    color: #211729;
+  }
+  & .publishViewer .playbar #playerBtn:hover {
+    background: #ffc4e6;
+  }
+  & .publishViewer .playbar #playerBtn[data-play='false'] svg {
+    margin-left: 2px;
+  }
+  & .publishViewer .playbar .mono {
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+  & .takeTrack {
+    padding: 10px 16px 13px;
+  }
+  & .takeLabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #c9c3d9;
+    margin: 0 2px 6px;
+  }
+  & .takeLabel .mono {
+    color: #a29cb7;
+  }
+  & .takeStrip {
+    display: flex;
+    gap: 6px;
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #49435e transparent;
+    padding: 3px 2px 5px;
+  }
+  & .takeStrip .takeFrame {
+    position: relative;
+    align-items: end;
+    justify-content: start;
+    isolation: isolate;
+    flex: 1 0 61px;
+    max-width: 92px;
+    height: 49px;
+    background: #0b0b12 center / cover;
+    padding: 3px 5px;
+    border-radius: 7px;
+    border: 1px solid #ffffff12;
+    overflow: hidden;
+  }
+  & .takeFrame .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    z-index: -2;
+    background-size: 303% auto;
+    background-position: var(--x) var(--cy);
+  }
+  & .takeFrame::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    z-index: -1;
+    background: linear-gradient(transparent 35%, #03030bd9);
+  }
+  & .takeFrame .mono {
+    color: #f7f5ff;
+    font-size: 11px;
+  }
+  & .takeFrame[aria-current='true'] {
+    border-color: #ff9ada;
+    box-shadow: 0 0 0 1px #ff9ada;
+  }
+  & .takeFrame[aria-current='true'] .mono {
+    color: #ffbada;
+  }
+  & .takeFrame:hover {
+    filter: brightness(1.2);
+  }
+  & .takeFrame:focus-visible {
+    outline-offset: -3px;
+  }
+  & .publishReport {
+    display: flex;
+    flex-direction: column;
+    padding: 21px 22px;
+    gap: 17px;
+  }
+  & .reportHead .tag {
+    letter-spacing: 0.06em;
+    font-size: 12px;
+    font-weight: 580;
+  }
+  & .specGroup {
+    display: grid;
+    grid-template-columns: 1.35fr 0.87fr 0.9fr 1.1fr;
+    gap: 12px 8px;
+    padding: 15px 14px;
+    background: #101018ac;
+    border-radius: 11px;
+    border: 1px solid var(--hair);
+  }
+  & .specValue {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  & .specValue strong {
+    color: #f4effc;
+    font-size: 13px;
+    font-weight: 570;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  & .reportMix {
+    display: grid;
+    gap: 14px;
+    padding: 2px 0;
+  }
+  & .reportLine {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  & .reportLine > svg {
+    color: #aea6bd;
+    width: 15px;
+    height: 15px;
+  }
+  & .reportLine > span {
+    color: #c7bfd5;
+    min-width: 30px;
+    flex: none;
+  }
+  & .reportLine > strong {
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: #edeaf7;
+  }
+  & .reportLine > strong,
+  & .reportLine > small {
+    margin-left: auto;
+  }
+  & .reportLine select {
+    min-height: 34px;
+    font-size: 13px;
+  }
+  & .publishBottom {
+    margin-top: auto;
+    display: grid;
+    gap: 12px;
+  }
+  & .publishBottom > .primary {
+    width: 100%;
+    min-height: 45px;
+    font-size: 14px;
+  }
+  & .publishBottom > small {
+    text-align: center;
+  }
+  & .reportStatus {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--hair);
+    border-radius: 10px;
+    background: #ffffff04;
+  }
+  & .reportStatus:has(.filmWarn) {
+    background: #f0b06c0a;
+    border-color: #ffb65e18;
+  }
+  & .reportStatus .bar {
+    gap: 5px;
+  }
+  & .reportStatus .bar .textBtn {
+    padding: 0;
+  }
+  & .reportStatus .filmCheck {
+    font-size: 12px;
+  }
+  & .reportStatus .filmCheck::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    vertical-align: 2px;
+    background: currentColor;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  & .reportFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  & .fileSample {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #10101988;
+    border: 1px solid var(--edge);
+    padding: 16px;
+    border-radius: 11px;
+  }
+  & .fileSample small {
+    margin-top: 5px;
+  }
+  & .fileGlyph {
+    width: 39px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #c082ff13;
+    color: #e0afff;
+    border-radius: 9px;
+  }
+  & .fileGlyph svg {
+    width: 21px;
+    height: 21px;
+  }
+  & .publishPass {
+    color: var(--good);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  & .sampleReport {
+    gap: 23px;
+  }
+}
+@container work (max-width:930px) {
+  #inkbear[data-screen] .publishGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
+    gap: 13px;
+  }
+  #inkbear[data-screen] .publishReport {
+    padding: 16px;
+    gap: 15px;
+  }
+  #inkbear[data-screen] .specGroup {
+    grid-template-columns: 1fr 1fr;
+  }
+  #inkbear[data-screen] .specValue {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+  }
+  #inkbear[data-screen] .specValue strong {
+    text-align: right;
+    font-size: 12px;
+  }
+  #inkbear[data-screen] .publishViewer .playbar {
+    gap: 2px;
+    padding-inline: 9px;
+  }
+  #inkbear[data-screen] .publishViewer .playbar .mono {
+    font-size: 11px;
+  }
+}
+@container work (max-width:708px) {
+  #inkbear[data-screen] .publishGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #inkbear[data-screen] .publishViewer .studioPlayer {
+    grid-template-rows: auto clamp(275px, 56cqw, 370px) auto auto;
+  }
+  #inkbear[data-screen] .specValue {
+    grid-template-columns: auto;
+  }
+  #inkbear[data-screen] .specValue strong {
+    text-align: left;
+    font-size: 13px;
+  }
+  #inkbear[data-screen] .publishViewer .takeTrack {
+    padding: 9px 12px;
+  }
+  #inkbear[data-screen] .viewerHead {
+    padding: 12px;
+  }
+  #inkbear[data-screen] .reportLine {
+    gap: 7px;
+  }
+  #inkbear[data-screen] .reportLine > strong {
+    font-size: 12px;
+  }
+}
+@container work (max-width:346px) {
+  #inkbear[data-screen] .publishViewer .playbar .sq:last-child {
+    display: none;
+  }
+  #inkbear[data-screen] .publishViewer .playbar .mono {
+    font-size: 10px;
+  }
+  #inkbear[data-screen] .reportFields {
+    grid-template-columns: 1fr;
+  }
+  #inkbear[data-screen] .publishReport {
+    padding: 13px;
+  }
+}

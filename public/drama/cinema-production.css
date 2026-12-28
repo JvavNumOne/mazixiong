@@ -1,0 +1,194 @@
+/* The frozen cut keeps the production editor's common controls and grid. */
+#inkbear[data-screen].movieStudio {
+  & .movieHero {
+    display: grid;
+    align-items: center;
+    min-height: clamp(236px, 21cqw, 278px);
+    padding: clamp(22px, 2.5cqw, 38px);
+    border-radius: 18px;
+    background:
+      linear-gradient(90deg, #171326 0%, #20182fe8 24%, #251a385e 52%, transparent 79%),
+      url('/assets/cinema-dusk.svg') right center / cover no-repeat,
+      #302240;
+    box-shadow: inset 0 0 0 1px #f9c7ed21, 0 14px 30px #09071326;
+  }
+  & .movieIntro {
+    display: grid;
+    gap: 9px;
+    max-width: 56%;
+    justify-items: start;
+  }
+  & .movieOverline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #f2aed6;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    & .mono {
+      padding-inline-start: 12px;
+      margin-inline-start: 4px;
+      border-left: 1px solid #ecd0ec4a;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: #dbcee6;
+    }
+  }
+  & .movieIntro h2 {
+    margin-top: 5px;
+    font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+    font-size: clamp(30px, 3.1cqw, 44px);
+    font-weight: 750;
+    letter-spacing: .065em;
+    line-height: 1.26;
+    color: #fff6ef;
+    text-shadow: 0 2px 15px #18071d44;
+  }
+  & .movieIntro p {
+    color: #e4d8eb;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  & .movieIntro .inline {
+    gap: 10px;
+    color: #cfc3dd;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .movieIntro .inline span + span::before {
+    content: '·';
+    margin-right: 10px;
+    color: #eec2de7a;
+  }
+  & .movieIntro .inline:last-child { margin-top: 11px; }
+  & .movieGhost {
+    color: #f1e5f7;
+    background: #1b152a73;
+    border: 1px solid #f6daff38;
+    backdrop-filter: blur(9px);
+    &:hover:enabled { background: #422b50b0; border-color: #ffe7ff61; }
+  }
+  & .movieStages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: var(--rad);
+    border: 1px solid var(--edge);
+    background: var(--glass);
+    overflow: hidden;
+    box-shadow: var(--soft-shadow);
+  }
+  & .movieStage {
+    position: relative;
+    padding: 18px;
+    justify-content: start;
+    gap: 12px;
+    text-align: start;
+    color: var(--ink);
+    border-radius: 0;
+    & + button { border-left-color: var(--edge); }
+    & > svg:first-child {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+      color: #ecc5fc;
+      background: #c4a1ed15;
+      box-shadow: inset 0 0 0 1px #c8abfb1a;
+      border-radius: 10px;
+    }
+    &:nth-child(2) > svg:first-child { color: #a8ccff; background: #7ebdff13; }
+    &:nth-child(3) > svg:first-child { color: #ffafd6; background: #ff91bb12; }
+    &:nth-child(4) > svg:first-child { color: #ffd6a1; background: #ffcc9514; }
+    & > svg:last-child { flex: none; width: 14px; color: var(--shade); }
+    & h4 { font-size: 14px; line-height: 1.5; }
+    & small { margin-top: 2px; font-size: 12px; font-weight: 420; }
+    &:hover:enabled { background: #c98df40c; }
+    &:hover:enabled > svg:last-child { color: var(--rose); }
+    &:focus-visible { outline-offset: -3px; }
+  }
+  & .movieActs {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    background: #13121b;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    & button {
+      flex: 1 0 auto;
+      min-width: max-content;
+      gap: 11px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 550;
+    }
+    & button:first-child { flex-grow: 0; }
+    & h4 { font-size: inherit; }
+    & small, & .mono { font-size: 12px; font-weight: 400; color: var(--shade); }
+    & button[aria-pressed=true] {
+      background: linear-gradient(100deg, #ec88c731, #a88eff29);
+      border-color: #dfafff26;
+      color: #ffc7e9;
+      & .mono, & small { color: #edd0ed; }
+    }
+  }
+  & .matrix .seriesBtn b { display: block; }
+  & .matrix .episodeNo { font-variant-numeric: tabular-nums; }
+  & .navitem[data-a='nav:movieExport'] {
+    margin-top: 8px;
+    color: #efbedb;
+    background-color: #eb98cc0b;
+    border-color: #eaa4ec1c;
+  }
+  & #cinema-export progress { accent-color: #e99cdc; }
+  & .videoDialog[data-movie] .videoRow { grid-template-columns: minmax(95px, auto) 1fr auto; }
+}
+@container ib (max-width: 1190px) {
+  #inkbear[data-screen].movieStudio .movieStage {
+    padding: 14px 11px;
+    gap: 9px;
+    & > svg:last-child { display: none; }
+  }
+}
+@container ib (max-width: 955px) {
+  #inkbear[data-screen].movieStudio {
+    & .movieStages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .movieStage:nth-child(3) { border-left-color: transparent; }
+    & .movieStage:nth-child(n+3) { border-top-color: var(--edge); }
+    & .movieStage { padding: 13px 15px; }
+    & .movieIntro { max-width: 75%; }
+    & .movieActs button { gap: 6px; }
+  }
+}
+@container ib (max-width: 660px) {
+  #inkbear[data-screen].movieStudio {
+    & .movieHero {
+      padding: 20px;
+      min-height: 248px;
+      align-items: end;
+      background:
+        linear-gradient(90deg, #21152ede, #23162d5c 77%, #25172c22),
+        linear-gradient(0deg, #1b132cdc, transparent 80%),
+        url('/assets/cinema-dusk.svg') 87% center / cover no-repeat, #302240;
+    }
+    & .movieIntro { max-width: 100%; gap: 7px; }
+    & .movieIntro .inline { gap: 7px; }
+    & .movieIntro .inline span + span::before { margin-right: 7px; }
+    & .movieStage { display: grid; grid-template-columns: auto 1fr; padding: 12px; gap: 6px; }
+    & .movieStage > svg:first-child {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      width: 16px;
+      height: 16px;
+    }
+    & .movieStage .grow { display: contents; }
+    & .movieStage h4 { font-size: 13px; }
+    & .movieStage small { grid-column: 1 / -1; margin-top: 0; font-size: 11px; }
+    & .movieActs .mono, & .movieActs small { display: none; }
+    & .movieActs button { padding: 8px 10px; }
+  }
+}

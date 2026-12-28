@@ -1,0 +1,615 @@
+/* A fixed directory and reading column share one book and one scroll-free toolbar. */
+#inkbear #page:has(.chapterDesk) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1280px;
+}
+#inkbear .chapterDesk {
+  --cd-frame: #353140;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: max(555px, calc(100dvh - 64px - 2 * clamp(15px, 2.35vw, 34px)));
+}
+#inkbear
+  :is(
+    .cdTop,
+    .cdTopActions,
+    .cdTitle,
+    .cdMeta,
+    .cdLine,
+    .cdReaderNav,
+    .cdFooter,
+    .cdType,
+    .cdSummary,
+    .cdBook,
+    .cdSearch,
+    .cdFilters,
+    .cdBulk,
+    .cdNotice
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#inkbear :is(.cdTop, .cdLine, .cdReaderNav, .cdFooter) {
+  justify-content: space-between;
+}
+#inkbear .cdTitle {
+  gap: 15px;
+  flex: 1;
+}
+#inkbear .cdSpine {
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 49px;
+  height: 60px;
+  padding-left: 4px;
+  border-radius: 5px 10px 10px 5px;
+  color: #ffe6fa;
+  background:
+    radial-gradient(90% 85% at 95% 10%, #b66292, transparent), linear-gradient(132deg, #71466f, #493a73 65%, #342849);
+  box-shadow:
+    inset 1px 1px 0 #ffdafb52,
+    inset 0 -3px 0 #e5c7f669,
+    0 6px 18px #06051480;
+}
+#inkbear .cdSpine::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 1px;
+  bottom: 3px;
+  width: 1px;
+  background: #ffe0f74d;
+  box-shadow: 1px 0 2px #2b153290;
+}
+#inkbear .cdSpine svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+}
+#inkbear .cdName {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+}
+#inkbear .cdName :is(h1, strong) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#inkbear .cdName h1 {
+  font-size: clamp(20px, 2.2cqw, 26px);
+  letter-spacing: 0.018em;
+  line-height: 1.32;
+}
+#inkbear .cdMeta {
+  gap: 0;
+  color: var(--dim);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+#inkbear .cdMeta span + span:before {
+  content: '';
+  display: inline-block;
+  border-left: 1px solid #4d475a;
+  height: 10px;
+  margin: 0 11px;
+}
+#inkbear .cdSource {
+  color: #d2b4fd;
+}
+#inkbear .cdStatus,
+#inkbear .cdSaved {
+  color: #93dfcb;
+}
+#inkbear .cdTopActions {
+  flex: none;
+}
+#inkbear .cdNotice {
+  font-size: 13px;
+  color: var(--gold);
+}
+#inkbear .cdSplit {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(330px, 37%, 456px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid var(--cd-frame);
+  border-radius: 17px;
+  overflow: hidden;
+  background: #191820;
+  box-shadow: 0 12px 28px #0001;
+}
+#inkbear :is(.cdDirectory, .cdPreview) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#inkbear .cdDirectory {
+  border-right: 1px solid var(--cd-frame);
+  background: #16151e;
+}
+#inkbear .cdTools {
+  padding: 15px 16px 12px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 1px 0 #353142;
+}
+#inkbear .cdTools .cdLine h2 {
+  font-size: 16px;
+}
+#inkbear .cdCount {
+  margin-left: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #b2a9c4;
+  font-variant-numeric: tabular-nums;
+}
+#inkbear .cdSearch {
+  border-radius: 10px;
+  border: 1px solid #3a3549;
+  background: #100f18;
+  padding: 0 12px;
+  gap: 10px;
+  cursor: text;
+}
+#inkbear .cdSearch:focus-within {
+  border-color: #be8bed;
+  box-shadow: 0 0 0 3px #ba88ff14;
+}
+#inkbear .cdSearch input[type='search'] {
+  flex: 1;
+  border: none;
+  padding: 8px 0;
+  width: 100%;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-size: 13px;
+  min-height: 37px;
+}
+#inkbear .cdSearch input::placeholder {
+  color: #958ca6;
+}
+#inkbear .cdLens {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 1.6px solid #aba1bc;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+  margin-right: 2px;
+}
+#inkbear .cdLens:after {
+  position: absolute;
+  content: '';
+  right: -5px;
+  bottom: -2px;
+  border-bottom: 1.6px solid #aba1bc;
+  width: 6px;
+  transform: rotate(45deg);
+}
+#inkbear .cdFilters {
+  border-radius: 9px;
+  background: #100f17;
+  padding: 3px;
+  gap: 2px;
+}
+#inkbear .cdFilters .cdTab {
+  flex: 1;
+  white-space: nowrap;
+  padding: 5px 2px;
+  font-size: 12px;
+  min-height: 30px;
+  border-radius: 7px;
+}
+#inkbear .cdFilters button[aria-pressed='true'] {
+  background: #342a43;
+  color: #f3dbff;
+  box-shadow: inset 0 0 0 1px #c4a2ff15;
+}
+#inkbear .cdBulk {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#inkbear .cdBulk .textBtn {
+  padding: 2px 4px;
+}
+#inkbear .cdBulk .textBtn:first-child {
+  margin-right: auto;
+}
+#inkbear .cdChapters,
+#inkbear .cdText,
+#inkbear .cdBooks {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #484057 transparent;
+  overflow-anchor: none;
+}
+#inkbear .cdChapters {
+  position: relative;
+  flex: 1;
+  margin: 8px 5px 8px 9px;
+  padding-right: 4px;
+}
+#inkbear .cdRow {
+  height: 46px;
+  display: flex;
+  align-items: stretch;
+  border-radius: 9px;
+  position: relative;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+#inkbear .cdRow:hover {
+  background: #ffffff06;
+}
+#inkbear .cdRow[aria-current] {
+  background: linear-gradient(103deg, #472b45, #30253f);
+  box-shadow: inset 0 0 0 1px #a86ab050;
+}
+#inkbear .cdRow[aria-current]:before {
+  content: '';
+  background: var(--flow);
+  position: absolute;
+  width: 3px;
+  height: 20px;
+  left: 0;
+  top: 13px;
+  border-radius: 3px;
+}
+#inkbear .cdRow .cdRead {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  text-align: left;
+  gap: 12px;
+  padding: 0 13px;
+  color: #e2deee;
+  font-size: 14px;
+  font-weight: 450;
+}
+#inkbear .cdCheck {
+  display: flex;
+  align-items: center;
+  padding: 0 9px 0 13px;
+  cursor: pointer;
+}
+#inkbear .cdCheck input {
+  margin: 0;
+  accent-color: #e095ef;
+  width: 16px;
+  height: 16px;
+}
+#inkbear .cdCheck + .cdRead {
+  padding-left: 0;
+}
+#inkbear .cdRow .cdRead:focus-visible {
+  outline-offset: -2px;
+}
+#inkbear .cdNumber,
+#inkbear .cdIndex,
+#inkbear .cdWordCount,
+#inkbear .cdSize {
+  font-variant-numeric: tabular-nums;
+}
+#inkbear .cdNumber {
+  min-width: 22px;
+  color: #9b93ad;
+  font:
+    500 12px ui-monospace,
+    monospace;
+  letter-spacing: 0.02em;
+}
+#inkbear .cdChapterName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#inkbear .cdLinked,
+#inkbear .cdLength {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a29ab3;
+}
+#inkbear .cdRow[aria-current] :is(.cdNumber, .cdLinked, .cdLength) {
+  color: #ffb2df;
+}
+#inkbear .cdRow[aria-current] .cdChapterName {
+  color: #fff3fc;
+  font-weight: 620;
+}
+#inkbear .cdEmpty {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  margin: 32px auto;
+  color: var(--dim);
+  font-size: 13px;
+}
+#inkbear .cdEmpty svg {
+  width: 23px;
+  height: 23px;
+  color: var(--purple);
+}
+#inkbear .cdPreview {
+  background: radial-gradient(76% 230px at 95% -50px, #52396838, transparent), #1b1a23;
+  --reader-gutter: clamp(28px, 4.1cqw, 64px);
+}
+#inkbear .cdReaderBar {
+  border-bottom: 1px solid #ffffff0b;
+  padding: 13px 23px;
+  min-height: 58px;
+}
+#inkbear .cdEyebrow {
+  font-size: 13px;
+  font-weight: 520;
+  color: #c0b9d2;
+  letter-spacing: 0.05em;
+}
+#inkbear .cdType {
+  font-size: 12px;
+  color: var(--dim);
+  gap: 6px;
+}
+#inkbear .cdSize {
+  min-width: 19px;
+  text-align: center;
+}
+#inkbear .cdType .cdFont {
+  padding: 3px 8px;
+  min-height: 29px;
+  min-width: 35px;
+  font-weight: 600;
+  border-radius: 6px;
+  color: #ded9e9;
+}
+#inkbear .cdReadingTitle {
+  padding: clamp(19px, 2.55cqw, 34px) var(--reader-gutter) 15px;
+}
+#inkbear .cdReadingTitle h2 {
+  color: #faf5fa;
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+  font:
+    650 clamp(23px, 2.3cqw, 30px) / 1.45 'Songti SC',
+    'STSong',
+    serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#inkbear .cdOrdinal {
+  font-size: 12px;
+  color: #f5aada;
+  letter-spacing: 0.075em;
+  font-weight: 550;
+}
+#inkbear .cdWordCount {
+  color: #a59cb6;
+  font-size: 12px;
+}
+#inkbear .cdText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--reader-gutter) 24px;
+  color: #dfdbe8;
+  font:
+    400 16px/2.06 'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0.035em;
+  user-select: text;
+  cursor: text;
+}
+#inkbear .cdText:focus-visible {
+  outline: 1px solid #c897ff66;
+  outline-offset: -2px;
+}
+#inkbear .cdReaderNav {
+  margin: 0 23px;
+  padding: 9px 0;
+  border-top: 1px solid var(--cd-frame);
+}
+#inkbear .cdReaderNav button {
+  font-size: 13px;
+  color: #d8cde6;
+  min-height: 36px;
+}
+#inkbear .cdIndex {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--dim);
+}
+#inkbear .cdFooter {
+  min-height: 46px;
+}
+#inkbear .cdFooter .primary {
+  min-height: 42px;
+  padding: 10px 20px;
+}
+#inkbear .cdSummary {
+  gap: 12px;
+}
+#inkbear .cdSummary strong {
+  font-size: 14px;
+  color: #f5d6ef;
+  font-weight: 580;
+}
+#inkbear .cdSummary small {
+  font-size: 12px;
+}
+#inkbear .cdFooter .cdRefresh {
+  border: 1px solid #383342;
+}
+#inkbear .chapterDesk .cdBack,
+#inkbear .chapterDesk .cdToggleCurrent {
+  display: none;
+}
+#inkbear .catalogDialog.cdDialog[open] {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 14px;
+  max-height: min(760px, 87dvh);
+}
+#inkbear .cdBooks {
+  display: grid;
+  gap: 5px;
+  padding-right: 4px;
+  margin-right: -5px;
+}
+#inkbear .cdBook {
+  color: var(--fg);
+  padding: 14px 12px;
+  gap: 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+#inkbear .cdBook:hover,
+#inkbear .cdBook:focus-visible {
+  background: var(--layer);
+  border-color: #5a486a;
+}
+#inkbear .cdBook[aria-current] {
+  background: #39253d;
+  border-color: #724576;
+}
+#inkbear .cdCurrent {
+  color: var(--rose);
+  font-size: 12px;
+}
+#inkbear .cdMark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+  border-radius: 6px 9px 9px 6px;
+  background: linear-gradient(135deg, #573d60, #342c49);
+  color: #ffc7e4;
+}
+#inkbear .cdBook .cdMark svg {
+  width: 19px;
+  height: 19px;
+}
+
+@container work (max-width:760px) {
+  #inkbear .cdSplit {
+    grid-template-columns: minmax(260px, 43%) minmax(0, 1fr);
+  }
+  #inkbear .cdPreview {
+    --reader-gutter: 22px;
+  }
+  #inkbear .cdTools {
+    padding: 10px;
+  }
+  #inkbear .cdTopActions {
+    gap: 6px;
+  }
+  #inkbear .cdTopActions button {
+    padding: 7px;
+  }
+  #inkbear .cdMeta span + span:before {
+    margin-inline: 6px;
+  }
+  #inkbear .cdSummary small {
+    display: none;
+  }
+}
+@container work (max-width:620px) {
+  #inkbear .chapterDesk {
+    gap: 12px;
+    height: max(510px, calc(100dvh - 146px));
+  }
+  #inkbear .cdTop {
+    align-items: flex-start;
+  }
+  #inkbear .cdSpine {
+    display: none;
+  }
+  #inkbear .cdTopActions .secondary {
+    font-size: 12px;
+    min-height: 33px;
+  }
+  #inkbear .cdTopActions .secondary + .secondary {
+    display: none;
+  }
+  #inkbear .cdTitle h1 {
+    font-size: 19px;
+  }
+  #inkbear .cdMeta {
+    font-size: 11px;
+  }
+  #inkbear .cdMeta .cdStatus {
+    display: none;
+  }
+  #inkbear .cdSplit {
+    display: flex;
+    flex-direction: column;
+  }
+  #inkbear .cdSplit .cdDirectory,
+  #inkbear .cdSplit .cdPreview {
+    flex: 1;
+    border: none;
+  }
+  #inkbear .chapterDesk:not(.cdReading) .cdPreview,
+  #inkbear .chapterDesk.cdReading .cdDirectory {
+    display: none;
+  }
+  #inkbear .chapterDesk .cdBack,
+  #inkbear .chapterDesk.cdReading .cdToggleCurrent {
+    display: inline-flex;
+  }
+  #inkbear .cdTools {
+    padding: 13px;
+  }
+  #inkbear .cdCheck {
+    padding-inline: 15px;
+  }
+  #inkbear .cdReadingTitle {
+    padding: 15px 18px 10px;
+  }
+  #inkbear .cdPreview {
+    --reader-gutter: 18px;
+  }
+  #inkbear .cdReaderBar {
+    min-height: 46px;
+    padding: 7px 11px;
+  }
+  #inkbear .cdReaderNav {
+    margin-inline: 10px;
+    padding: 6px 0;
+  }
+  #inkbear .cdFooter {
+    flex-wrap: wrap;
+    gap: 7px;
+    min-height: 36px;
+  }
+  #inkbear .cdFooter .inline {
+    margin-left: auto;
+    gap: 6px;
+  }
+  #inkbear .cdFooter .inline button {
+    padding: 7px 9px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  #inkbear .cdFooter .cdSummary {
+    gap: 8px;
+  }
+  #inkbear .cdFooter .cdSummary strong {
+    font-size: 12px;
+  }
+  #inkbear .cdFooter .cdRefresh {
+    padding: 7px;
+  }
+}

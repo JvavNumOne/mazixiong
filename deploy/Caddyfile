@@ -1,0 +1,16 @@
+{$LEAFDRAFT_SITE} {
+    @events path /api/v1/writing-runs/*/events /api/companion
+    handle @events {
+        reverse_proxy api:8081 {
+            flush_interval -1
+        }
+    }
+    handle /api/* {
+        reverse_proxy api:8081
+    }
+    handle {
+        encode gzip zstd
+        root * /srv
+        file_server
+    }
+}
