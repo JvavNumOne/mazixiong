@@ -1,0 +1,54 @@
+#blueprint-form, #auto-write, #next-chapter-write, #check-chapter,
+.composer .shortcut, .whole-chapter-option, [data-model-settings]:not(#model-state) { display:none !important; }
+.home-bar .workspace-menu { display:none; }
+.home-intro h1 { text-indent:0; }
+.home-intro .demo-tools { display:flex; justify-content:center; gap:14px; margin:26px auto 17px; }
+.demo-tools a, .demo-tools button {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  border-radius:8px; padding:0 22px; height:46px; text-decoration:none;
+  font-size:15px; font-weight:600; color:#205240; border:1px solid #a4b7a9; background:#fffcf5e6;
+}
+.demo-tools [data-icon] { font-size:18px }
+.demo-tools button { background:#185843; border-color:#185843; color:#fffefa; box-shadow:0 5px 16px #183d2e23; }
+.demo-tools button:hover { background:#124736; }
+.demo-tools a:hover { background:white; border-color:#47745d; }
+.demo-caption { color:#526659; font-size:13px; line-height:1.7; text-shadow:0 1px 4px #fff; }
+.demo-source { border-left:1px solid #c7cfc3; padding-left:18px; }
+.demo-source, .demo-footer a, .demo-footer button {
+  color:#245844; font-size:14px; text-decoration:none; white-space:nowrap;
+}
+.demo-source:hover, .demo-footer a:hover, .demo-footer button:hover { text-decoration:underline; }
+.demo-footer { display:flex; align-items:center; flex-wrap:wrap; gap:18px; padding:23px 0 36px; border-top:1px solid #dfe4dc; }
+.demo-footer small { margin-right:auto; font-size:13px; color:#586d60; }
+.home-shelf { padding-bottom:34px; }
+.home .bookshelf { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.shelf-book .shelf-book-text { flex:1; }
+.shelf-book .shelf-summary { margin-top:1px; }
+#prompt[readonly] { cursor:default; }
+#prompt[readonly]::placeholder { color:#586d60; }
+#composer .composer-actions { display:none; }
+#write-button { white-space:nowrap; }
+@media(max-width:860px) {
+  .home .bookshelf { grid-template-columns:1fr; }
+  .demo-source { display:none; }
+  .demo-footer { gap:16px; }
+  .demo-footer small { flex-basis:100%; }
+}
+@media(max-width:600px) {
+  .home-intro .demo-tools { margin:20px 0 14px; gap:9px; }
+  .demo-tools a,.demo-tools button { padding:0 13px; font-size:14px; gap:5px; height:42px; }
+  .demo-caption { font-size:12px; }
+  .home-shelf-heading #shelf-count { display:none; }
+  .home .home-hero::before { background-position:58% 45%; }
+  .home .home-shelf-heading h2 { font-size:20px; }
+  .home-shelf-heading .home-manual-button { min-height:34px; font-size:13px; padding-inline:9px; }
+  .home-shelf-heading .home-knowledge { font-size:13px; }
+  .home .shelf-book { --cover-width:90px; }
+}
+.home .shelf-book .book-cover[data-jacket=harbor] {
+  background-image:linear-gradient(180deg,#123a38bd,#14372c13 75%),url('./assets/leafdraft-scroll.jpg');
+  background-position:88% center; background-size:cover;
+}
+@media(min-width:330px) {
+  .home .home-bar-inner:has(.cinema-entry) .brand-type { display:flex; flex-direction:column; }
+}

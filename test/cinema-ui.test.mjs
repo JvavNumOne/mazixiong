@@ -168,3 +168,12 @@ test('both studio entries and their assets are available to standalone and built
   await visit('cinema');
   await visit('studio');
 });
+
+test('progress shows the saved synopsis, not the changed flag, while reading', () => {
+  const ctx = fixture(2);
+  ctx.ui.page = 'progress';
+  ctx.state.chapters = { 1: { id: ctx.chapters[0].id, synopsis: '本章摘录' } };
+  assert.match(renderPage(ctx), /本章摘录/);
+  ctx.status.staleNumbers = [1];
+  assert.doesNotMatch(renderPage(ctx), /本章摘录/);
+});

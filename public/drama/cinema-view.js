@@ -188,7 +188,7 @@ function progress(ctx) {
       const note=state.chapters?.[c.number],changed=stale.has(c.number);
       return `<div class="entry"><div class="entry-info"><div class="row">${badge(changed?'待重读':pending.has(c.number)?'未读':'已读',changed?'gold':pending.has(c.number)?'':'mint')}
       <strong>${cn(c.number,ctx.book)}　${esc(cleanTitle(c))}</strong></div>
-      <p>${esc(clip((note?.id===c.id&&note.synopsis&&!changed)||c.text,105))}</p></div>
+      <p>${esc(clip((note?.id===c.id&&!changed&&note.synopsis)||c.text,105))}</p></div>
       <div class="row">${!hasWork(ctx)&&!pending.has(c.number)&&!changed?btn('reread:'+c.number,'重读','quiet'):''}${textLink('source:'+c.number,'原文')}</div></div>`;
     }).join('')||'<p class="empty-line">没有匹配的章节</p>'}</div>${pageNav('vol',idx,count)}`,
     `<small>${chapterRows.length?'本页 '+chapterRows.length+' '+chapterUnit(ctx.book):''}</small>`);

@@ -1,12 +1,67 @@
 # Mazixiong · 码字熊
 
-**A writing desk for Chinese fiction and screen adaptation**
+**An open-source workspace for writing Chinese novels and turning them into AI short dramas**
 
-[简体中文](README.md) · [User guide in Chinese](docs/guide.zh-CN.md) · [Deployment in Chinese](docs/deploy.md) · [AGPL-3.0](LICENSE)
+[**Live demo**](https://jvavnumone.github.io/mazixiong/) · [**Read three novels**](https://jvavnumone.github.io/mazixiong/gallery/#books) · [**Watch three episodes**](https://jvavnumone.github.io/mazixiong/gallery/#drama) · [简体中文](README.md) · [User guide in Chinese](docs/guide.zh-CN.md) · [Self-hosting in Chinese](docs/deploy.md) · [AGPL-3.0](LICENSE)
 
-Two friends fall out in chapter eight. When you return to chapter two, the editor can show their relationship as it was then, using the changes recorded in the story. Trace a clue back to the sentence where it first appeared, then decide which scenes to keep when adapting the novel for the screen.
+A bronze bell rings in chapter one. Thirty chapters later, can you find the sentence where it first mattered? When you film that scene, how do you keep the bell in the same hand across a cut?
 
-![The bookshelf with the fictional sample story Letters from Fog Harbor](docs/screenshots/bookshelf.jpg)
+Mazixiong connects **manuscripts, character relationships, clues, scripts, storyboards and finished episodes**. Start with a premise or import an existing novel. Pause to revise a scene, check it against an earlier chapter, then carry that material into an episode. Compare takes and bring the picture, dialogue, captions and transitions together on a timeline.
+
+[![Open the writing desk and gallery](docs/screenshots/showcase.jpg)](https://jvavnumone.github.io/mazixiong/)
+
+**Try it in Chinese.** Open [Journey to the West](https://jvavnumone.github.io/mazixiong/#book/sample-xiyouji/chapter/sample-xiyouji-1), explore the Monkey King’s relationship with his teacher, then inspect the [short drama storyboard](https://jvavnumone.github.io/mazixiong/drama.html) or take the [full 100-chapter text through the film planner](https://jvavnumone.github.io/mazixiong/cinema.html#pick-classics).
+
+The browser demo needs no sign-in or API key. Edits stay in the browser. Continuations replay passages from the original texts and the planner uses local templates. The gallery has complete novels and playable episodes. [Self-host the app](docs/deploy.md) and connect the relevant services for live AI writing and video generation.
+
+## Made with Mazixiong
+
+Each of these Chinese novels spans eight volumes and 64 chapters. Together they contain about **640,000 Chinese characters**. Jump to any chapter or return to your saved place in the same browser.
+
+| Read the full novel | What to look for |
+| --- | --- |
+| [《春夜不许误钟》](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=spring) · Historical mystery | A palace bell and a neighborhood drum disagree. A bridge collapses. Watch a clock repairer follow a single curfew notice into the lives of an entire city. |
+| [《请把我从直播里删掉》](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=live) · Workplace fiction | Forty seconds before her wedding, a bride asks to disappear from the livestream. The director can stop the feed. Who controls the footage that is already out there? |
+| [《给家里寄一盘磁带》](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=tape) · Family drama | One side of a cassette reassures a family back home. The other holds a story the young factory worker never meant to send. The tape follows her from night shifts to a shop of her own. |
+
+### [Watch three episodes of 《杀我的人，渡劫成功了》](https://jvavnumone.github.io/mazixiong/gallery/#drama)
+
+[![Choose an episode in the screening room](https://jvavnumone.github.io/mazixiong/gallery/films/episode-1.jpg)](https://jvavnumone.github.io/mazixiong/gallery/#drama)
+
+Watch the hands. A bell appears in a snowy courtyard. In the next episode the camera follows a sword hand through a strike, a dodge and a struggle over the weapon. A change of identity carries the question into the palace in episode three.
+
+| Episode | Title | Segments | Runtime |
+| --- | --- | ---: | ---: |
+| 01 | 我死了七年 | 11 | 02:00 |
+| 02 | 这一剑，我不让了 | 9 | 01:56 |
+| 03 | 恭迎少主破境 | 10 | 02:00 |
+
+Episode one is a studio export. Episodes two and three are cuts of the selected takes in storyboard order with their original audio. Total runtime is 5 minutes 56 seconds. Contains fantasy combat.
+
+## Keeping a long novel consistent
+
+- **Control the pace of each volume.** Set a closing event, outline the chapters and decide when to move on. Automatic writing checks whether the closing event has actually appeared in the text.
+- **Track relationships over time.** If two friends fall out in chapter eight, you can revisit their earlier relationship while revising chapter two. Recorded changes link back to the passage behind them. Historical changes in older drafts need to be recorded first.
+- **Connect a setup to its payoff.** Mark a sentence that raises a question, link it to the reveal several chapters later, then revisit both passages while revising.
+- **Follow a character across locations.** The story map groups scenes by place and orders events. Check who was present when a secret was revealed.
+- **Change course mid-draft.** The writing context includes the current cast, setting, scenes and plot beats. Pause a continuation, keep the lines you like, adjust the plan and resume.
+
+## How the novel and production tools work together
+
+| Stage | What carries over |
+| --- | --- |
+| Manuscript → script | Select chapters from the shelf. Adapt characters, events and locations into episodes while keeping the source passages available for review. |
+| Series references → storyboard | Reuse character identities, costumes and locations across episodes. Select a different look for an earlier period or a flashback. |
+| Episode → episode | Script generation follows the story in order, using the preceding episode and any recorded descriptions of its final frames. |
+| Shot → shot | A continuous shot can use the last frame of the preceding take. Compatible models can also use video from that take. A scene change can start independently. |
+| Storyboard → takes | Preview prompts and references. Regenerate an individual segment, compare versions and check the cut on either side. |
+| Picture → finished episode | Align dialogue, original sound, music, effects and captions. Preview transitions and export an MP4 with burned-in subtitles or a separate SRT. |
+
+**Connect your production tools.** In a self-hosted local account workspace, a writing model can draft the script. A ComfyUI workflow or a configured cloud service can produce reference images and video. FFmpeg can assemble the episode. Review the cuts before publishing. Visual continuity depends on the chosen model and references.
+
+The **film workspace** can also analyze TXT and Markdown manuscripts, help you keep, condense, merge or cut events to fit a running time, and trace scenes back to their source. It can reuse analysis of unchanged chapters after revisions.
+
+[Production guide](docs/guide.zh-CN.md) · [Caption alignment](docs/drama-captions.md) · [Building the browser demo](showcase/README.md#build-the-demo)
 
 ## Try a chapter
 
@@ -27,13 +82,6 @@ The interface is in Simplified Chinese. These labels will help you find your way
 | Writing desk and character map | Film adaptation and chapter overview |
 | --- | --- |
 | [![Character relationships for the current chapter](docs/screenshots/people.jpg)](docs/screenshots/people.jpg) | [![Journey to the West in the film workspace](docs/screenshots/classic.jpg)](docs/screenshots/classic.jpg) |
-
-## From novel to screenplay
-
-- **Write and revise.** Organize a book into volumes, chapters and sections. Pause a continuation, edit the draft or change direction, then resume from the words you kept.
-- **Check continuity.** Search across chapters and follow characters on the story map. Automatic writing records supported changes with quotes. It does not reconstruct a complete history for older drafts.
-- **Adapt a manuscript.** Import TXT or Markdown, analyze chapters in batches and check decisions against the source. Keep, condense, combine or cut scenes. Reuse analysis for unchanged chapters after revisions.
-- **Plan episodes.** Organize costumes, locations, shots and video prompts. Video generation, sound, captions and rendering require the corresponding tools and media.
 
 ## Connect a writing model
 
@@ -82,3 +130,5 @@ Database tests require a dedicated `TEST_DATABASE_URL`. Set `LEAFDRAFT_TEST_FFMP
 ## License and credits
 
 The code is licensed under [GNU AGPL v3.0](LICENSE) (`AGPL-3.0-only`). Letters from Fog Harbor is a fictional example. The four classic texts, font and icons have separate credits and terms in [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+The novels, covers, episodes and video stills in the [gallery](https://jvavnumone.github.io/mazixiong/gallery/) are available to read and watch. Their respective rightsholders retain all rights. The software license does not cover these works.
