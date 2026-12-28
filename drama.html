@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <script src="./online.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14131b" />
+    <title>码字熊在线体验 · 短剧工作台</title>
+    <link rel="icon" href="/mazixiong/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./drama/studio.css" />
+    <script type="module" src="./drama/studio.js"></script>
+  </head>
+  <body>
+    <div id="inkbear" lang="zh-CN" aria-label="码字熊短剧工作台">
+      <header>
+        <a class="logo" href="./drama.html" title="返回工作台首页" aria-label="码字熊 · 返回工作台首页">
+          <svg viewBox="0 0 44 44" width="36" height="36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ibearGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#ffb5d8" />
+                <stop offset=".45" stop-color="#fa78c5" />
+                <stop offset="1" stop-color="#9569ff" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#ibearGrad)"
+              fill-rule="evenodd"
+              d="M6.2 17A7.2 7.2 0 1 1 16.7 7.1a25 25 0 0 1 10.6 0A7.2 7.2 0 1 1 37.8 17C45 32 36 39 22 39S-1 32 6.2 17ZM13.5 18.2a1.9 2.1 0 1 0 .1 0Zm17 0a1.9 2.1 0 1 0 .1 0ZM19.6 21c-1-.5-1.9 0-1.9 1.1v8.2c0 1.1 1.1 1.7 2.1 1l7.7-4.2c1-.5 1-1.6 0-2.1Z"
+            /></svg
+          ><strong>码字熊</strong>
+        </a>
+        <span class="brandline"></span><span class="product">短剧演示</span>
+        <span id="crumb"></span>
+        <span class="push"></span>
+        <button class="ghost" data-a="queue" id="jobs">
+          <i data-lucide="list-video"></i>任务队列<span id="counter"></span>
+        </button>
+        <a href="/mazixiong/cinema.html" id="cinemaLink" class="shelf" title="全书解析与电影制作" aria-label="全书解析与电影制作"><i data-lucide="film"></i><span>电影制作</span></a>
+        <a href="/mazixiong/" id="shelf" class="shelf" title="返回小说书架" aria-label="返回小说书架"
+          ><i data-lucide="library"></i><span>小说书架</span></a
+        ><span class="avatar" id="avatar" aria-label="码字熊">熊</span>
+      </header>
+      <div class="shell">
+        <aside id="rail" aria-label="制作流程"></aside>
+        <main>
+          <div id="message" role="status" hidden></div>
+          <div id="storage-warning" role="alert" hidden></div>
+          <div id="page"><p>正在读取码字熊书架…</p></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

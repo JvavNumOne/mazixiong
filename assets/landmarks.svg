@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <g id="base" stroke-linejoin="round">
+  <ellipse cx="60" cy="59" rx="52" ry="7" fill="#b8b48c" opacity=".35"/>
+  <path d="m2 59 32-4m-19 6 32 1m21 1 41-4m-69 6 34-1" stroke="#849379" fill="none"/>
+ </g>
+ <g id="fir" stroke="#355c51" stroke-width="1.3" fill="#5b8063"><path d="M0 0v-10l-8 1 6-10-4 1 6-16 6 16-4-1 6 10-8-1"/><path d="M0-10v-15" stroke="#b5b57c"/></g>
+ <g id="tree" stroke="#655a39" stroke-width="1.3"><path d="M0 0v-25m0 14-6-8m6 3 6-8"/><path d="M-6-16c-9-2-7-11-1-11-2-10 10-10 10-3 11-1 10 13 2 12-1 5-9 6-11 2" fill="#dca94e" stroke="#a58243"/><path d="m-6-17 2-3 6 1 4-3" stroke="#b07b36" fill="none"/></g>
+ <g id="home" stroke="#425d54" stroke-linejoin="round" stroke-width="1.35" fill="#fdf4d6">
+  <path d="M0 0v-15l9-8 25 7V0Z"/><path d="M0-15l9-8 8 9V0H0Z"/>
+  <path d="M-4-13 7-24H30L40-13l-23 1L8-21Z" fill="#45695c"/>
+  <path d="m13-22 7 8m0-8 6 8m0-8 7 8" stroke="#87a48d"/>
+  <path d="M5-1v-9h6v9m10-9h4v5h-4zm7 0h4v5h-4z" fill="#a67546"/>
+ </g>
+</defs>
+<symbol id="town" viewBox="0 0 120 70">
+ <use xlink:href="#base"/><use xlink:href="#fir" transform="translate(29 49) scale(1.1)"/><use xlink:href="#tree" x="94" y="54"/>
+ <use xlink:href="#home" transform="translate(49 46) scale(1.16)"/><use xlink:href="#home" x="23" y="58"/><use xlink:href="#home" transform="translate(66 59) scale(.84)"/>
+ <use xlink:href="#tree" x="16" y="59"/><use xlink:href="#fir" transform="translate(100 61) scale(.74)"/>
+</symbol>
+<symbol id="port" viewBox="0 0 120 70">
+  <use xlink:href="#base"/>
+  <g stroke="#355f55" stroke-linejoin="round" fill="#fdf1c7" stroke-width="1.65">
+    <path d="M65 53V3M56 7h9l-10 6Z" fill="#bf7542"/>
+    <path d="M63 8Q55 25 33 40Q49 40 63 46ZM69 12Q74 31 91 38L69 42Z"/>
+    <path d="m30 44 62-3m-63-5V16l10 12ZM14 48Q58 56 105 44L92 56Q52 61 28 57Z" fill="#8c5f3c"/>
+    <path d="M13 60h27m21 4 39-2m-6-5h21m-68 4 9-1" stroke="#739b92"/>
+    <path d="M47 34 62 37M54 26 62 28m8 6 13-2M25 52q25 6 65-1" stroke="#d4b067"/>
+  </g>
+</symbol>
+<symbol id="city" viewBox="0 0 120 70">
+  <use xlink:href="#base"/><use xlink:href="#fir" x="103" y="56"/><use xlink:href="#tree" x="15" y="56"/>
+  <g stroke="#334f48" stroke-width="1.55" stroke-linejoin="round" fill="#f9e4ac">
+    <path d="M33 42V26h54v16m-45-14V14h36v14"/>
+    <path d="M30 16q19 1 19-9h22q1 9 19 9l-8 4H38Zm-9 13q19 2 21-6h36q2 8 21 6l-9 6H30Z" fill="#395d54"/>
+    <path d="M18 59V39h7v4h7v-4h7v4h7v-4h7v4h7v-4h7v4h7v-4h7v4h7v-4h7v4h7v16Z" fill="#9e9d7f"/>
+    <path d="M51 59v-6a9 9 0 0 1 18 0v6" fill="#594931"/><path d="M45 35v6m9-6v6m13-6v6m9-6v6" stroke="#b7583a" stroke-width="3"/>
+  </g>
+</symbol>
+<symbol id="factory" viewBox="0 0 120 70">
+  <use xlink:href="#base"/>
+  <path d="M72 12c9-17 18 0 26-9 6-7 15 0 18 5-10-4-15 8-25 6-9-3-12-1-19 2Z" fill="#b9bfab"/>
+  <path d="M62 53 67 13h9l4 40M78 54l6-31h7l4 31" fill="#ae6e50" stroke="#5a5345" stroke-width="1.6"/>
+  <path d="M65 15h13m-12 5h11m5 6h11" stroke="#e6b684" stroke-width="2.3"/>
+  <path d="M18 57V36l26-14v14l24-14v14l19 5v16Z" fill="#dec79e" stroke="#375753" stroke-width="1.6"/>
+  <path d="m15 36 30-15m-3 16 27-16-1 15 22 4" stroke="#375753" stroke-width="3"/>
+  <path d="M27 40v10m10-10v10m10-10v10m10-10v10m12-7v14m4-14v14" stroke="#3a5854" stroke-width="5"/>
+  <use xlink:href="#tree" x="16" y="58"/><use xlink:href="#fir" x="97" y="58"/>
+</symbol>
+<symbol id="rail" viewBox="0 0 120 70">
+ <use xlink:href="#base"/><use xlink:href="#tree" x="106" y="54"/>
+ <path fill="#abac9c" d="M37 29C18 14 38 0 47 11Q64 0 69 15Q79 12 87 23Q49 11 37 29" opacity=".6"/>
+ <g stroke="#354e46" stroke-width="1.6" fill="#496c62" stroke-linejoin="round">
+   <path d="M12 58h96m-89 4h77"/><path d="M22 48V33h10l-2-7h10l-2 7h16V22h18v16h24v14H18Z"/>
+   <path d="M53 21h21m-13 5h7v8h-7Z" fill="#f3c36b"/><path d="M23 42h72" stroke="#e4c487"/>
+   <path d="M34 47a5 5 0 1 0 .1 0m14 0a5 5 0 1 0 .1 0m17-5a7 7 0 1 0 .1 0m21 5a5 5 0 1 0 .1 0" fill="#a68954"/>
+ </g>
+</symbol>
+<symbol id="hill" viewBox="0 0 120 70">
+ <use xlink:href="#base"/>
+ <g stroke="#42665d" stroke-width="1.6" stroke-linejoin="round"><path d="m10 55 27-32 7 4 16-21 18 26 6-2 23 24" fill="#96ada0"/>
+ <path d="m43 28 17-22 15 22-11-7-4 6-4-7Z" fill="#f8f5dc"/>
+ <path d="m40 55 21-27-5 16-7 10m35-23-9 16" fill="#507766"/></g>
+ <use xlink:href="#fir" x="30" y="58"/><use xlink:href="#fir" transform="translate(19 61) scale(.7)"/><use xlink:href="#tree" x="82" y="59"/><use xlink:href="#fir" transform="translate(97 62) scale(.75)"/>
+</symbol>
+</svg>

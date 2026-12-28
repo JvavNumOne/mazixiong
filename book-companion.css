@@ -1,0 +1,280 @@
+.companion-lane {
+  --companion-size: 46px;
+  flex: 0 0 calc(var(--companion-size) + 5px);
+  margin: 0 32px 0 22px;
+  background: linear-gradient(90deg, transparent, #e7ddc66b 16% 84%, transparent) 0 100% / 100% 1px no-repeat;
+}
+.companion-anchor {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 2px;
+  width: calc(var(--companion-size) + 38px);
+  height: calc(var(--companion-size) + 3px);
+  pointer-events: none;
+}
+.companion-anchor.has-placement { right: auto; bottom: auto; }
+.companion-trigger {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: var(--companion-size);
+  height: var(--companion-size);
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  transform: translateX(35px);
+  animation: companion-walk 7s linear infinite;
+}
+.companion-trigger::before {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 12px;
+  right: 10px;
+  height: 4px;
+  border-radius: 50%;
+  background: #59492e2b;
+  filter: blur(1px);
+}
+.companion-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: url('/mazixiong/assets/book-companion-walk.png') 0 center / 400% 100% no-repeat;
+  transform: scaleX(-1);
+  animation: companion-gait .84s steps(1, end) infinite, companion-turn 7s step-end infinite;
+}
+.companion-anchor[data-grabbing='true'] .companion-trigger { cursor: grabbing; }
+.companion-lane[data-open='true'] .companion-trigger,
+.companion-lane[data-open='true'] .companion-figure,
+.companion-anchor[data-grabbing='true'] .companion-trigger,
+.companion-anchor[data-grabbing='true'] .companion-figure,
+.companion-trigger:is(:hover, :focus-visible),
+.companion-trigger:is(:hover, :focus-visible) .companion-figure { animation-play-state: paused; }
+@keyframes companion-walk {
+  0%, 100% { transform: translate(35px, 0); }
+  38%, 50% { transform: translate(0, 0); }
+  44% { transform: translate(0, -5px); }
+  89% { transform: translate(35px, 0); }
+  94% { transform: translate(35px, -4px); }
+}
+@keyframes companion-turn {
+  0%, 94%, 100% { transform: scaleX(-1); }
+  44% { transform: scaleX(1); }
+}
+@keyframes companion-gait {
+  0%, 100% { background-position-x: 0; }
+  25% { background-position-x: 33.333%; }
+  50% { background-position-x: 66.667%; }
+  75% { background-position-x: 100%; }
+}
+
+.companion-panel {
+  position: fixed;
+  inset: auto;
+  width: min(374px, calc(100vw - 20px));
+  max-height: min(407px, var(--companion-viewport, calc(100dvh - 24px)));
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  background: #fffefa;
+  border: 1px solid #d9e3db;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px #1a3c3430, 0 4px 9px #183b300f;
+  overflow: visible;
+}
+.companion-panel:popover-open { display: flex; flex-direction: column; }
+.companion-panel[data-points-to-companion='false'] { overflow: auto; }
+.companion-panel[data-points-to-companion='true']::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: var(--companion-tip, 80%);
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  border-right: 1px solid #d9e3db;
+  border-bottom: 1px solid #d9e3db;
+  background: #fffefa;
+  pointer-events: none;
+}
+.companion-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  background: linear-gradient(94deg, #f2f4ed 25%, #f5f4eb65 84%), url('/mazixiong/assets/leafdraft-river.jpg') center 42% / cover;
+  border-radius: 14px 14px 0 0;
+  color: #192f2b;
+}
+.companion-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border: 1px solid #eae4d4;
+  border-radius: 50%;
+  background: #fffefa;
+}
+.companion-avatar img { display: block; width: 29px; height: 33px; object-fit: contain; }
+.companion-header div { min-width: 0; flex: 1; }
+.companion-header h2 { font: 700 17px/1.2 var(--serif); letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.companion-header p { margin-top: 4px; font-size: 11px; color: #4d6159; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.companion-header .icon-button { color: #1d3d33; background: #fffefac9; border-radius: 50%; }
+.companion-header .icon-button:hover { color: var(--forest); background: #fff; }
+
+.companion-thread {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd6cb transparent;
+  color: #233b33;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.companion-welcome > p { margin: 2px 0 10px; font: 600 15px/1.6 var(--serif); }
+.companion-starters { display: grid; gap: 7px; }
+.companion-starters button {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 5px 10px;
+  border: 1px solid #e5ebe4;
+  border-radius: 8px;
+  background: #f5f8f4;
+  color: #24483c;
+  font-size: 13px;
+  text-align: left;
+}
+.companion-starters button:hover { border-color: #cadacf; background: #eef4ee; }
+.companion-starters button [data-icon] { color: #54756b; font-size: 15px; }
+.companion-starters button [data-icon]:last-child { font-size: 13px; }
+.companion-message {
+  margin: 0 9px 8px 0;
+  padding: 3px 0 3px 9px;
+  border-left: 2px solid #ceb182;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.companion-message:last-child { margin-bottom: 0; }
+.companion-message[data-role='user'] {
+  width: fit-content;
+  max-width: calc(100% - 29px);
+  margin: 0 0 8px auto;
+  padding: 7px 11px;
+  border: 1px solid #e2ebe4;
+  border-radius: 10px 10px 3px 10px;
+  background: #edf3ee;
+  color: #1a4037;
+}
+
+.companion-offer {
+  display: grid;
+  flex: none;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px 8px;
+  margin: 0 11px 8px;
+  padding: 8px 9px;
+  border: 1px solid #d9e0d0;
+  border-radius: 5px;
+  background: #f0f3eb;
+  color: #344d3a;
+}
+.companion-offer-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d6e0ce;
+  border-radius: 4px;
+  background: #e7eee0;
+  color: #56715a;
+  font-size: 15px;
+}
+.companion-offer h3 { margin-top: 1px; font-size: 12px; line-height: 1.45; font-weight: 700; }
+.companion-direction {
+  margin-top: 3px;
+  color: #4a5b49;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: min(61px, 13dvh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.companion-offer .primary-button { grid-column: 2; justify-self: end; min-height: 28px; padding: 0 9px; font-size: 11px; }
+.companion-offer .primary-button [data-icon] { font-size: 12px; }
+.companion-status {
+  flex: none;
+  padding: 0 13px 7px;
+  color: #59654e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.companion-status::before {
+  display: inline-block;
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: #7a8c6e;
+}
+.companion-status[data-error='true'] { color: #884e40; }
+.companion-status[data-error='true']::before { background: #985c4d; }
+.companion-form {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 0 14px 14px;
+}
+.companion-input-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #d7e1d9;
+  border-radius: 10px;
+  background: #fff;
+}
+.companion-input-box:focus-within { border-color: #799f8d; box-shadow: 0 0 0 3px #29644f0b; }
+.companion-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 31px;
+  max-height: 78px;
+  field-sizing: content;
+  resize: none;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 7px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.companion-form textarea:focus-visible { outline: none; }
+.companion-form textarea::placeholder { color: #6b7770; }
+.companion-send.primary-button { padding: 0; flex: 0 0 31px; height: 31px; min-height: 0; }
+.companion-send.primary-button > [data-icon] { font-size: 15px; }
+
+@media (max-width: 625px) {
+  .companion-lane { --companion-size: 42px; margin-inline: 12px 25px; }
+  .companion-form textarea { font-size: 16px; }
+}
+@media (max-height: 430px) {
+  .companion-header { padding-block: 6px; }
+  .companion-avatar { height: 32px; }
+  .companion-avatar img { height: 27px; }
+  .companion-offer { padding-block: 5px; }
+}

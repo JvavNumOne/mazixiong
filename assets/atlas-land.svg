@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 590" preserveAspectRatio="none" fill="none">
+<defs>
+  <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">
+    <stop stop-color="#698b78" stop-opacity=".7"/><stop offset=".66" stop-color="#bac6a5" stop-opacity=".3"/><stop offset="1" stop-color="#f5f0df" stop-opacity=".04"/>
+  </linearGradient>
+  <linearGradient id="water"><stop stop-color="#639c9e"/><stop offset=".37" stop-color="#7db5b2"/><stop offset="1" stop-color="#b4cec0"/></linearGradient>
+  <pattern id="ridges" width="9" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+    <path d="m0 6 3-6m2 6 3-6" stroke="#546c54" stroke-opacity=".4" stroke-width=".9"/>
+  </pattern>
+  <g id="mount">
+    <path d="M0 91 20 73 32 68 66 31 82 26 105 0 112 7 134 38 142 39 159 53 166 52 214 87 223 114 0 108" fill="url(#wash)"/>
+    <path d="M1 91 21 73 32 68 66 31 82 26 105 0 118 12 134 38 142 39 159 53 166 52 214 87" stroke="#67887a" stroke-width="1.7"/>
+    <path d="M105 2 89 32 75 47 78 58 34 91 54 68 61 50 33 68 66 31 82 26ZM117 12 134 38 142 39 159 53 142 50 150 67 132 51Z" fill="url(#ridges)"/>
+    <path d="m104 3-8 24-12 16m27-34 6 23 5 3 4 12 26 25M65 33 54 56 24 78M96 32l-3 14-27 23m31-26-8 16-18 20m26-64-21 24M119 22l-2 14 12 21m7-15 5 11 18 14m8-10 9 15" stroke="#5b8374" opacity=".8"/>
+  </g>
+  <g id="forest" fill="#6f9079" stroke="#50725f">
+    <path id="pine" d="M0 0v-9l-6 1 5-8-4 1 5-12 5 12-4-1 5 8-6-1"/>
+    <use xlink:href="#pine" transform="translate(12 3) scale(.87)"/>
+    <use xlink:href="#pine" transform="translate(23 0) scale(1.2)"/>
+    <use xlink:href="#pine" transform="translate(32 4) scale(.7)"/>
+    <use xlink:href="#pine" transform="translate(40 9) scale(.5)"/>
+  </g>
+  <g id="range">
+    <use xlink:href="#mount" transform="translate(92 -35) scale(1.35 .9)" opacity=".45"/>
+    <use xlink:href="#mount" transform="translate(60 -10) scale(1 .85)" opacity=".6"/>
+    <use xlink:href="#mount" transform="translate(195 4) scale(1.2 .94)" opacity=".82"/>
+    <use xlink:href="#mount" transform="translate(0 22) scale(.98 .65)" />
+    <use xlink:href="#mount" transform="translate(164 35) scale(.94 .67)"/>
+    <use xlink:href="#forest" transform="translate(90 93) scale(.82)"/>
+    <use xlink:href="#forest" transform="translate(257 89) scale(.78)"/>
+    <use xlink:href="#forest" transform="translate(217 91) scale(.65)"/>
+    <use xlink:href="#forest" transform="translate(188 93) scale(.48)"/>
+  </g>
+  <path id="canal" d="M-20 145C86 146 54 292 170 304S352 211 461 249 528 324 649 318 827 223 942 257 1024 430 1237 394"/>
+  <path id="creek" d="M637 320C626 364 483 342 424 411S474 540 294 614"/>
+  <path id="cloud" stroke="#baa678" stroke-width="1.1" d="M0 0h63c28 0 24-14 13-11-7 2-4 7 0 6H31c-9 0-5-7 4-7h60m-48 16h61"/>
+  <pattern id="field" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+    <path d="M3 0v12m4-12v12" stroke="#d6c59a" stroke-width="1.3"/>
+  </pattern>
+</defs>
+<rect width="1200" height="590" fill="#faf7ed"/>
+<g stroke="#e9e2cd" stroke-width="1" opacity=".8">
+  <path id="ring" d="M-58 377C20 297 103 390 205 360S378 191 482 211 694 245 752 180 863 77 1018 144 1194 111 1260 26"/>
+  <use xlink:href="#ring" y="-9"/><use xlink:href="#ring" y="-21"/><use xlink:href="#ring" y="-42"/><use xlink:href="#ring" y="-46"/>
+  <path id="shelf" d="M613 692C468 475 840 306 992 420S1153 499 1313 372"/>
+  <use xlink:href="#shelf" y="8"/><use xlink:href="#shelf" y="24"/><use xlink:href="#shelf" y="31"/><use xlink:href="#shelf" y="49"/>
+</g>
+<g opacity=".45"><use xlink:href="#range" transform="translate(-103 -9) scale(1.02 .88)"/>
+<use xlink:href="#range" transform="translate(896 9) scale(1.1)"/>
+<use xlink:href="#range" transform="translate(505 -42) scale(.75)"/>
+<use xlink:href="#range" transform="translate(262 474) scale(-1.01 1.14)"/>
+<use xlink:href="#range" transform="translate(653 497) scale(1.44 1.18)"/>
+<use xlink:href="#range" transform="translate(1100 220) scale(.7)"/>
+<use xlink:href="#range" transform="translate(-210 345) scale(.9)"/>
+</g>
+<path fill="url(#field)" opacity=".55" d="M218 308 268 277 310 315 206 385 172 364Zm587-70 43-30 20 28-73 50-41-7Zm-116 157 35-26 70 30-95 83-72-14Z"/>
+<g stroke-linecap="round" opacity=".54">
+  <use xlink:href="#canal" stroke="#719c92" stroke-width="32"/>
+  <use xlink:href="#canal" stroke="#f9f7e9" stroke-width="30"/>
+  <use xlink:href="#canal" stroke="url(#water)" stroke-width="25"/>
+  <use xlink:href="#creek" stroke="#87b3ab" stroke-width="10"/>
+  <use xlink:href="#creek" stroke="#fff" stroke-width="1" stroke-dasharray="38 20" x="2"/>
+  <g stroke="#fff" stroke-width="1.4">
+    <use xlink:href="#canal" y="-6" stroke-dasharray="32 6 61 18 17 44"/>
+    <use xlink:href="#canal" stroke-dasharray="72 52 11 63"/>
+    <use xlink:href="#canal" y="7" stroke-dasharray="27 53 61 19"/>
+  </g>
+  <use xlink:href="#canal" stroke="#9da78c" stroke-dasharray="15 4 22 9 42 25" y="24"/>
+  <use xlink:href="#forest" x="100" y="250"/><use xlink:href="#forest" x="260" y="238"/>
+  <use xlink:href="#forest" x="729" y="348"/><use xlink:href="#forest" x="517" y="378"/>
+  <use xlink:href="#forest" transform="translate(920 203) scale(.7)"/>
+  <use xlink:href="#forest" transform="translate(670 267) scale(.8)"/>
+  <use xlink:href="#forest" transform="translate(339 501) scale(.67)"/>
+  <use xlink:href="#forest" transform="translate(1045 322) scale(.4)"/>
+  <use xlink:href="#forest" transform="translate(943 317) scale(.8)"/>
+  <use xlink:href="#cloud" x="322" y="83"/><use xlink:href="#cloud" x="764" y="73"/>
+  <use xlink:href="#cloud" x="64" y="478"/><use xlink:href="#cloud" x="1001" y="508"/>
+</g>
+<g fill="#486e68" opacity=".8">
+  <path d="M0 0q11-2 14 3q4-7 14-9Q17-1 15 6Q11 1 0 0Z" id="bird" transform="translate(405 53)"/>
+  <use xlink:href="#bird" x="15" y="10"/><use xlink:href="#bird" x="38" y="-8"/>
+</g>
+</svg>
