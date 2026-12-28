@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <title>作品展 · 码字熊</title>
+  <link rel="stylesheet" href="./gallery.css">
+  <script src="./gallery.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="../"><span aria-hidden="true">熊</span>码字熊</a>
+      <nav aria-label="站点导航">
+        <a class="source" href="https://github.com/JvavNumOne/mazixiong" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a class="try" href="../">体验写作台
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="landscape" aria-labelledby="title">
+      <svg class="painting" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="mist" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#86a598"/><stop offset="1" stop-color="#e6ece1"/>
+          </linearGradient>
+          <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#c8dacf" stop-opacity=".46"/><stop offset="1" stop-color="#94b4a7" stop-opacity=".64"/>
+          </linearGradient>
+          <path id="pine" d="m0 0 1-17-9 2 6-6-5 1 6-7-5 1 6-7-3 1 5-11 4 11-3-1 6 7-5-1 6 7-6-1 8 6-9-2 1 17Z"/>
+        </defs>
+        <circle cx="670" cy="86" r="44" fill="#dc8a63" opacity=".85"/>
+        <path fill="url(#mist)" d="M0 222Q71 199 138 182T239 150Q302 169 364 165T463 118L496 107 524 80 548 94 561 91 600 115 643 127Q677 122 709 104T779 75L827 55 924 104 1000 127V224Z"/>
+        <path fill="#f3f2e7" opacity=".7" d="M323 127q104-3 155-1t98-4q53-4 101 2l-104 5-52 3zm276-22 53-4 80 3-47 2-33 3z"/>
+        <path fill="#91afa1" d="M147 223Q222 207 251 192T319 175Q367 136 409 139L450 160Q484 170 515 170T577 159L606 168 695 180 809 192V223Z"/>
+        <path fill="url(#water)" d="M0 215h1000v85H0Z"/>
+        <path fill="#70988b" d="M479 216Q520 209 544 193L609 165 649 161 686 147 716 145 754 123 793 112 833 80 873 57 906 43 939 55 966 46 1000 49V220L886 221 781 217 695 222 603 216Z"/>
+        <g fill="#4d796b">
+          <path d="M634 225Q689 212 723 207L748 191 784 175 801 155 831 159 862 140 889 139 945 105 1000 84V224L921 232 825 225 718 230Z"/>
+          <use href="#pine" x="807" y="175"/><use href="#pine" x="829" y="180"/><use href="#pine" x="856" y="162"/>
+          <use href="#pine" x="893" y="144"/><use href="#pine" x="919" y="136"/><use href="#pine" x="944" y="119"/>
+        </g>
+        <g fill="#285747">
+          <path d="M735 280Q771 268 819 263L857 245 904 236 954 202 1000 166V300H867Z"/>
+          <use href="#pine" transform="translate(890 250) scale(1.4)"/><use href="#pine" transform="translate(922 247) scale(1.8)"/>
+          <use href="#pine" transform="translate(949 226) scale(1.4)"/><use href="#pine" transform="translate(975 218) scale(2.3)"/>
+          <path d="m461 246 26 3h40l19-3-16 9h-52Zm21 2 7-12h29l6 12-9-9h-23l-5 9Z"/>
+          <circle cx="475" cy="232" r="3.2"/>
+          <path d="m471 248 2-13h5l3 14z"/>
+        </g>
+        <g fill="none" stroke="#315e51" stroke-width="2" stroke-linecap="round">
+          <path d="m455 254 29-19M390 84q8-1 13 7 4-9 13-11m20-24q9-1 14 6 4-9 12-10m-26 48q6-1 10 5 3-7 11-8"/>
+        </g>
+        <path stroke="#fbfaf1" opacity=".86" stroke-width="2" d="M387 268h148m-29-6h77m-27-26h96m-273-9h113m175 19h125m-181 29h85m117-38h41"/>
+      </svg>
+      <div class="wrap intro">
+        <h1 id="title">码字熊作品展</h1>
+        <nav aria-label="展区导航">
+          <a id="bookLink" href="#books" hidden>读小说 <span id="bookCount"></span></a>
+          <a id="filmLink" href="#drama" hidden>看短剧 <span id="filmCount"></span></a>
+        </nav>
+      </div>
+    </section>
+    <div class="wrap" id="status" role="status">正在加载作品…<noscript>请启用 JavaScript 查看作品。</noscript></div>
+    <section class="wrap shelf" id="books" aria-labelledby="booksTitle" hidden>
+      <h2 id="booksTitle">长篇小说</h2>
+      <div id="cards"></div>
+    </section>
+    <section id="drama" aria-labelledby="showTitle" hidden>
+      <div class="wrap cinema">
+        <div class="screen">
+          <video id="player" controls playsinline preload="none" controlslist="nodownload" aria-label="短剧播放器"></video>
+          <p id="filmError" role="status" hidden>本集暂时无法播放，请稍后重试。</p>
+        </div>
+        <div class="show">
+          <div class="eyebrow"><span aria-hidden="true">▶</span> AI 短剧放映</div>
+          <h2 id="showTitle"></h2>
+          <p id="synopsis"></p>
+          <div class="selector"><h3>选集</h3><span id="current" aria-live="polite"></span></div>
+          <nav id="episodes" aria-label="短剧选集"></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>所有作品仅供在线阅读和观看，著作权归原权利人所有。<br>作品内容不适用项目源码的开源许可。</p>
+    <nav aria-label="页尾导航"><a href="../">返回写作台</a><a href="#top">回到顶部 ↑</a></nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "books": [
+    {
+      "id": "spring",
+      "title": "春夜不许误钟",
+      "genre": "古风悬疑",
+      "description": "断桥那晚，宫钟和坊鼓差了一刻。修钟人宋铃循着一张闭坊牌，去查谁拿走了全城人的时间。",
+      "words": 211911,
+      "chapters": 64,
+      "cover": "covers/spring.jpg"
+    },
+    {
+      "id": "live",
+      "title": "请把我从直播里删掉",
+      "genre": "都市职场",
+      "description": "婚礼开场前四十秒，导播许麦收到新娘的短信。婚礼照办，把我从直播里删掉。她按下了停止键。",
+      "words": 217874,
+      "chapters": 64,
+      "cover": "covers/live.jpg"
+    },
+    {
+      "id": "tape",
+      "title": "给家里寄一盘磁带",
+      "genre": "年代家庭",
+      "description": "九十年代的玩具厂，汪小榆下夜班后录了一句平安。磁带的另一面，却留着她没打算让家里听见的声音。",
+      "words": 211517,
+      "chapters": 64,
+      "cover": "covers/tape.jpg"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "我死了七年",
+      "duration": 120,
+      "file": "films/episode-1.mp4",
+      "poster": "films/episode-1.jpg"
+    },
+    {
+      "number": 2,
+      "title": "这一剑，我不让了",
+      "duration": 116,
+      "file": "films/episode-2.mp4",
+      "poster": "films/episode-2.jpg"
+    },
+    {
+      "number": 3,
+      "title": "恭迎少主破境",
+      "duration": 120,
+      "file": "films/episode-3.mp4",
+      "poster": "films/episode-3.jpg"
+    }
+  ],
+  "drama": {
+    "title": "杀我的人，渡劫成功了",
+    "description": "一场雪地交锋，一枚铜铃，一次身份逆转。第 1 集为导出成片，第 2、3 集按已选镜头顺序拼接，保留原声。含武打场面。"
+  }
+}

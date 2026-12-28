@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  --paper: #faf7ef;
+  --bar: #fffdf7;
+  --ink: #292b25;
+  --muted: #706c61;
+  --edge: #e3dfd3;
+  --accent: #286354;
+  --tint: #e2eee5;
+  --size: 20px;
+  --serif: 'Songti SC', STSong, 'Noto Serif CJK SC', SimSun, serif;
+  --head: calc(60px + env(safe-area-inset-top));
+  --foot: calc(64px + env(safe-area-inset-bottom));
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #191f1d;
+  --bar: #202724;
+  --ink: #deddd1;
+  --muted: #b0b5aa;
+  --edge: #343e3a;
+  --accent: #a1dcca;
+  --tint: #2d423a;
+}
+* { box-sizing: border-box; }
+[hidden], :root[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/1.6 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+::selection { color: var(--ink); background: var(--tint); }
+button, a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  padding: 0 9px;
+  touch-action: manipulation;
+}
+button:disabled { opacity: .38; cursor: default; }
+@media (hover:hover) {
+  button:enabled:hover, a:hover { background: var(--tint); color: var(--accent); }
+}
+button:active, a:active { background: var(--tint); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bar { position: fixed; left: 0; right: 0; z-index: 1; background: var(--bar); }
+.top { top: 0; height: var(--head); padding-top: env(safe-area-inset-top); }
+.bottom { bottom: 0; height: var(--foot); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--edge); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  padding: 0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));
+  margin: auto;
+  height: 100%;
+  gap: 8px;
+  white-space: nowrap;
+}
+.return { color: var(--accent); gap: 4px; }
+.tools { display: flex; align-items: center; }
+.tools button { font: bold 16px var(--serif); }
+.tools sup { font: 13px system-ui; align-self: flex-start; margin-top: 5px; }
+#smaller { font-size: 13px; }
+#bookTitle { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 18px var(--serif); }
+progress {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border: 0;
+  accent-color: var(--accent);
+  appearance: none;
+  background: var(--edge);
+}
+progress::-webkit-progress-bar { background: var(--edge); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: calc(var(--head) + clamp(32px,6vw,74px)) max(6%,env(safe-area-inset-right)) calc(var(--foot) + 24px) max(6%,env(safe-area-inset-left));
+}
+@media (min-width: 800px) { main { padding-left: 40px; padding-right: 40px; } }
+#message, .chapter, #ending, footer { text-align: center; }
+#message { margin: 16vh 0; }
+.chapter { overflow-wrap: anywhere; }
+#volume { color: var(--accent); letter-spacing: .1em; font-size: 14px; }
+h1 { margin: .4em 0; font: 650 clamp(24px, 4vw, 34px)/1.53 var(--serif); }
+h1:focus { outline: none; }
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2em;
+  color: var(--accent);
+}
+.ornament::before, .ornament::after { content: ""; width: 56px; height: 1px; background: var(--edge); }
+#body {
+  font: var(--size)/2 var(--serif);
+  letter-spacing: .035em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  text-align: justify;
+}
+#body p { margin: 0 0 .85em; }
+#ending { margin: 48px auto; font: 17px var(--serif); color: var(--accent); letter-spacing: .18em; }
+footer { padding-top: 16px; border-top: 1px solid var(--edge); font-size: 13px; color: var(--muted); }
+footer p { margin: 0; }
+footer a { color: var(--accent); }
+.bottom .row { max-width: 780px; }
+.bottom button { gap: 5px; }
+#toc { color: var(--accent); background: var(--tint); padding: 0 16px; }
+#count { font: 13px system-ui; font-variant-numeric: tabular-nums; }
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(390px, 94vw);
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: none;
+  padding: 0;
+  color: var(--ink);
+  background: var(--bar);
+}
+dialog::backdrop { background: #12221d70; }
+.drawer { height: 100%; display: flex; flex-direction: column; padding-left: env(safe-area-inset-left); }
+.drawer header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(20px + env(safe-area-inset-top)) 12px 20px 22px;
+  border-bottom: 1px solid var(--edge);
+}
+#cover { width: 52px; height: 72px; object-fit: cover; border-radius: 4px; }
+.details { flex: 1; min-width: 0; }
+h2 { font: bold 20px/1.4 var(--serif); margin: 0 0 5px; overflow-wrap: anywhere; }
+#summary, .drawer small { color: var(--muted); font-size: 13px; }
+#list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; }
+#list h3 { color: var(--muted); font: 600 14px/1.6 system-ui; margin: 18px 12px 6px; }
+#list button { width: 100%; text-align: left; justify-content: flex-start; padding: 10px 12px; overflow-wrap: anywhere; }
+#list button[aria-current] { background: var(--tint); color: var(--accent); font-weight: 600; }
+.drawer small { border-top: 1px solid var(--edge); text-align: center; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+@media (max-width: 560px) {
+  .row { gap: 2px; }
+  .return span { display: none; }
+  #bookTitle { flex: 1; font-size: 16px; }
+  .bottom button { font-size: 14px; gap: 2px; padding: 0 6px; }
+  #toc { padding: 0 10px; gap: 4px; }
+}
+@media (max-width: 360px) {
+  #toc svg, .bottom button:not(#toc) svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: slide .18s ease-out; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <title>作品阅读 · 码字熊</title>
+  <link rel="stylesheet" href="./reader.css">
+  <script src="./reader.js" defer></script>
+</head>
+<body>
+  <header class="bar top">
+    <div class="row">
+      <a href="./" class="return" aria-label="返回作品展">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+        <span>作品展</span>
+      </a>
+      <strong id="bookTitle">码字熊</strong>
+      <div class="tools" aria-label="阅读设置" role="group">
+        <button id="smaller" aria-label="缩小字号" title="缩小字号">字<sup>−</sup></button>
+        <button id="larger" aria-label="放大字号" title="放大字号">字<sup>+</sup></button>
+        <button id="theme" aria-label="切换深色模式" title="切换深色模式">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13A8.6 8.6 0 0 1 11 3.4 8.7 8.7 0 1 0 20.6 13Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+        </button>
+      </div>
+    </div>
+    <progress id="progress" max="1" value="0" aria-label="本章阅读进度"></progress>
+  </header>
+  <main>
+    <div id="message" role="status"><noscript>请启用 JavaScript 后阅读。</noscript></div>
+    <article id="page" hidden>
+      <header class="chapter">
+        <div id="volume"></div>
+        <h1 id="chapterTitle" tabindex="-1"></h1>
+        <span class="ornament" aria-hidden="true">◇</span>
+      </header>
+      <div id="body"></div>
+      <p id="ending"></p>
+    </article>
+    <footer>
+      <p>作品仅供在线阅读，著作权归原权利人所有</p>
+      <nav aria-label="站点导航"><a href="./">作品展</a><a href="../">码字熊书架</a><a href="https://github.com/JvavNumOne/mazixiong" rel="noopener noreferrer" target="_blank">GitHub</a></nav>
+    </footer>
+  </main>
+  <nav class="bar bottom" aria-label="翻章" id="controls" hidden>
+    <div class="row">
+      <button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>上一章</button>
+      <button id="toc" aria-haspopup="dialog" aria-controls="contents">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg>
+        目录<span id="count"></span>
+      </button>
+      <button id="next">下一章<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+    </div>
+  </nav>
+  <dialog id="contents" aria-labelledby="tocTitle">
+    <div class="drawer">
+      <header>
+        <img id="cover" alt="" hidden>
+        <div class="details">
+          <h2 id="tocTitle"></h2>
+          <div id="summary"></div>
+        </div>
+        <button id="close" aria-label="关闭目录" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <nav id="list" aria-label="章节目录"></nav>
+      <small id="storageHint">阅读进度仅保存在此浏览器</small>
+    </div>
+  </dialog>
+</body>
+</html>
