@@ -2,9 +2,11 @@
 
 **从小说创作到 AI 短剧生成的一站式开源工作台**
 
-[**在线体验**](https://jvavnumone.github.io/mazixiong/)　·　[**读三部长篇**](https://jvavnumone.github.io/mazixiong/gallery/#books)　·　[**看三集短剧**](https://jvavnumone.github.io/mazixiong/gallery/#drama)　·　[English](README.en.md)　·　[使用指南](docs/guide.zh-CN.md)　·　[自托管](docs/deploy.md)　·　[AGPL-3.0](LICENSE)
+[**在线体验**](https://jvavnumone.github.io/mazixiong/)　·　[**读四部长篇**](https://jvavnumone.github.io/mazixiong/gallery/#books)　·　[**看三集短剧**](https://jvavnumone.github.io/mazixiong/gallery/#drama)　·　[English](README.en.md)　·　[使用指南](docs/guide.zh-CN.md)　·　[自托管](docs/deploy.md)　·　[AGPL-3.0](LICENSE)
 
-第一章里，一枚铜铃响了。写到第六十章，怎么找回读者第一次听见它的那句话？拍成短剧时，上一镜握在手里的铜铃，下一镜又该怎么接？
+**新作完结 · 《杀我的人，渡劫成功了》**　八卷共 **1,318 章，约 298 万字**。陆沉死了七年，睁眼又跪在当年挨剑的地方。持剑的人先开了口。“怎么又是你？”
+
+[从第一章读起](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=1)　·　[看同名短剧第一集](https://jvavnumone.github.io/mazixiong/gallery/#episode-1)　·　[打开八卷目录与续读页](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie)
 
 码字熊把**正文、人物关系、伏笔、剧本、分镜和成片**放在同一个创作流程里。你可以从一句灵感开始，也可以直接导入已有长篇。写作时能随时暂停、改稿、核对前文。改编时可以带着原文和角色设定往下做，逐镜挑选画面，再把原声、配音、字幕和转场合成一集。
 
@@ -16,7 +18,21 @@
 
 ## 用码字熊创作的作品
 
-三部小说各 8 卷、64 章，合计约 **64 万字**。点击书名可读全本，目录支持跳章，阅读进度保存在当前浏览器。
+### 从第一章到前三集
+
+第一章写雪水浸透了裤子，视线落在一双白底金纹的长靴上。看第一集开头，镜头先给靴子和跪在雪地里的膝盖，才让观众看清两个人的脸。试着对照同名章节，找找哪句话变成了动作。
+
+| 章节 | 读原文 | 看短剧 |
+| --- | --- | --- |
+| 我死了七年 | [第 1 章](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=1) | [第 1 集 · 02:00](https://jvavnumone.github.io/mazixiong/gallery/#episode-1) |
+| 这一剑，我不让了 | [第 2 章](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=2) | [第 2 集 · 01:56](https://jvavnumone.github.io/mazixiong/gallery/#episode-2) |
+| 恭迎少主破境 | [第 3 章](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=3) | [第 3 集 · 02:00](https://jvavnumone.github.io/mazixiong/gallery/#episode-3) |
+
+全书已完结，短剧目前公开三集。可按卷、章号或标题检索，阅读进度保存在当前浏览器。作品由作者授权在线阅读，版权归作者，软件的 AGPL 许可不覆盖小说及短剧。
+
+### 另外三部长篇
+
+以下三部各 8 卷、64 章，合计约 **64 万字**。点击书名可读全本。
 
 | 作品 | 从哪里读起 |
 | --- | --- |

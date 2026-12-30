@@ -2,9 +2,11 @@
 
 **An open-source workspace for writing Chinese novels and turning them into AI short dramas**
 
-[**Live demo**](https://jvavnumone.github.io/mazixiong/) · [**Read three novels**](https://jvavnumone.github.io/mazixiong/gallery/#books) · [**Watch three episodes**](https://jvavnumone.github.io/mazixiong/gallery/#drama) · [简体中文](README.md) · [User guide in Chinese](docs/guide.zh-CN.md) · [Self-hosting in Chinese](docs/deploy.md) · [AGPL-3.0](LICENSE)
+[**Live demo**](https://jvavnumone.github.io/mazixiong/) · [**Read four novels**](https://jvavnumone.github.io/mazixiong/gallery/#books) · [**Watch three episodes**](https://jvavnumone.github.io/mazixiong/gallery/#drama) · [简体中文](README.md) · [User guide in Chinese](docs/guide.zh-CN.md) · [Self-hosting in Chinese](docs/deploy.md) · [AGPL-3.0](LICENSE)
 
-A bronze bell rings in chapter one. Thirty chapters later, can you find the sentence where it first mattered? When you film that scene, how do you keep the bell in the same hand across a cut?
+**Now complete · 《杀我的人，渡劫成功了》** spans **1,318 chapters in eight volumes**, nearly three million Chinese characters. Seven years after his death, Lu Chen opens his eyes where he was struck down. The swordsman speaks first. “You again?”
+
+[Read chapter one in Chinese](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=1) · [Watch the first episode](https://jvavnumone.github.io/mazixiong/gallery/#episode-1) · [Resume reading](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie)
 
 Mazixiong connects **manuscripts, character relationships, clues, scripts, storyboards and finished episodes**. Start with a premise or import an existing novel. Pause to revise a scene, check it against an earlier chapter, then carry that material into an episode. Compare takes and bring the picture, dialogue, captions and transitions together on a timeline.
 
@@ -16,7 +18,21 @@ The browser demo needs no sign-in or API key. Edits stay in the browser. Continu
 
 ## Made with Mazixiong
 
-Each of these Chinese novels spans eight volumes and 64 chapters. Together they contain about **640,000 Chinese characters**. Jump to any chapter or return to your saved place in the same browser.
+### Compare a scene on the page and on screen
+
+In the first chapter, meltwater soaks Lu Chen’s clothes as he kneels. His gaze falls on a pair of white boots trimmed with gold. Watch how the opening shot introduces the two characters through the boots and the kneeling figure before showing their faces.
+
+| Title | Read in Chinese | Watch |
+| --- | --- | --- |
+| 我死了七年 | [Chapter 1](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=1) | [Episode 1 · 02:00](https://jvavnumone.github.io/mazixiong/gallery/#episode-1) |
+| 这一剑，我不让了 | [Chapter 2](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=2) | [Episode 2 · 01:56](https://jvavnumone.github.io/mazixiong/gallery/#episode-2) |
+| 恭迎少主破境 | [Chapter 3](https://jvavnumone.github.io/mazixiong/gallery/reader.html?book=dujie&chapter=3) | [Episode 3 · 02:00](https://jvavnumone.github.io/mazixiong/gallery/#episode-3) |
+
+The complete novel and three episodes are available. Browse by volume or search by chapter number or title. Your browser saves your place. The author retains copyright in the novel. The software license does not cover the novels or videos.
+
+### Three more novels
+
+Each of the following novels spans eight volumes and 64 chapters. Together they contain about **640,000 Chinese characters**.
 
 | Read the full novel | What to look for |
 | --- | --- |

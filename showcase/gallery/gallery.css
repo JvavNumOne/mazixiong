@@ -120,6 +120,48 @@ article h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 
 article p { color: var(--muted); font-size: 14px; line-height: 1.85; }
 .more { position: relative; color: var(--jade); padding: 4px 5px; }
 .read { display: inline-block; color: var(--jade); margin-top: 14px; font-size: 14px; font-weight: 600; }
+.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.75fr);
+  gap: clamp(26px, 4vw, 54px);
+  align-items: center;
+  padding-bottom: clamp(24px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+.featured .visual {
+  background: radial-gradient(ellipse at 68% 0%, #f1f1df, transparent 74%), linear-gradient(155deg,#dce8dc,#99b9af);
+  aspect-ratio: 1.2;
+}
+.featured .cover { width: 50%; }
+.featured .card-text { min-width: 0; padding: 0; }
+.edition { display: flex; align-items: center; gap: 12px; color: var(--jade); font-size: 14px; letter-spacing: .06em; }
+.seal {
+  flex: none;
+  font: 600 14px/1.45 var(--song);
+  letter-spacing: .08em;
+  color: #9c462e;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.featured h3 { text-wrap: balance; font-size: clamp(30px, 3.3vw, 43px); margin: 10px 0; }
+.featured p { max-width: 40em; margin-top: 12px; font-size: 15px; }
+.actions, #readOriginal { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 19px; }
+.actions a, #readOriginal a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.actions a { position: relative; padding-inline: 20px; border-radius: 24px; }
+.open-book { color: white; background: var(--jade); }
+.watch { color: var(--jade); border: 1px solid #a3bbad; }
+.watch::before { content: ""; margin-right: 9px; border: 5px solid transparent; border-left: 8px solid currentColor; border-right: 0; }
+#readOriginal { color: #ffe3af; margin-block: 10px -8px; gap: 0 22px; }
+#readOriginal a { border-bottom: 1px solid #dbbf8760; }
 #drama { color: #f8f4e7; background: radial-gradient(ellipse at 16% 28%,#285646,#152e28 68%); }
 .cinema {
   display: grid;
@@ -129,6 +171,7 @@ article p { color: var(--muted); font-size: 14px; line-height: 1.85; }
   padding-block: clamp(40px,5vw,68px);
 }
 .screen {
+  scroll-margin-top: 16px;
   display: grid;
   place-items: center;
   position: relative;
@@ -166,7 +209,9 @@ time { font-size: 13px; }
 footer { padding: 30px 0 calc(30px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 13px; gap: 18px; }
 footer nav { color: var(--jade); }
 @media (hover: hover) {
-  .try:hover { background: #144837; }
+  .try:hover, .open-book:hover { background: #144837; }
+  .watch:hover { background: #e2eee5; }
+  #readOriginal a:hover { border-color: currentColor; }
   .source:hover, footer a:hover, .more:hover { text-decoration: underline; }
   .intro a:hover { background: #fffef8; border-color: var(--jade); }
   article:hover h3 { color: var(--jade); }
@@ -197,6 +242,19 @@ footer nav { color: var(--jade); }
   article h3 { margin: 5px 0 7px; }
   article p { font-size: 13px; line-height: 1.75; }
   .read { margin-top: 8px; font-size: 13px; }
+  .featured { grid-template-columns: min(33%,160px) minmax(0,1fr); gap: 13px 18px; align-items: center; padding: 0; border-bottom: 0; }
+  .featured .visual { grid-row: 1 / 4; grid-column: 1; aspect-ratio: .74; }
+  .featured .cover { width: 98%; }
+  .featured .card-text { display: contents; }
+  .edition, .featured h3, .featured .meta { grid-column: 2; }
+  .edition { font-size: 12px; gap: 7px; letter-spacing: 0; align-self: end; }
+  .seal { padding: 1px 4px; font-size: 12px; }
+  .featured h3 { text-wrap: balance; font-size: clamp(23px, 5.4vw, 30px); margin: 0; }
+  .featured .meta { align-self: start; }
+  .featured p, .actions { grid-column: 1 / -1; }
+  .featured p { margin-top: 4px; font-size: 14px; }
+  .actions { margin-top: 1px; gap: 8px; }
+  .actions a { flex: 1; text-align: center; padding: 0 6px; font-size: 13px; }
   .cinema { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
   .show { display: contents; }
   .eyebrow, .show h2, #synopsis { order: -1; }

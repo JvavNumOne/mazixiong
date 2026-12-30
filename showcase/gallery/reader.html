@@ -8,13 +8,13 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <title>作品阅读 · 码字熊</title>
-  <link rel="stylesheet" href="./reader.css">
-  <script src="./reader.js" defer></script>
+  <link rel="stylesheet" href="./reader.css?v=2">
+  <script src="./reader.js?v=2" defer></script>
 </head>
 <body>
   <header class="bar top">
     <div class="row">
-      <a href="./" class="return" aria-label="返回作品展">
+      <a href="./#books" class="return" aria-label="返回作品展">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
         <span>作品展</span>
       </a>
@@ -31,18 +31,27 @@
     <progress id="progress" max="1" value="0" aria-label="本章阅读进度"></progress>
   </header>
   <main>
-    <div id="message" role="status"><noscript>请启用 JavaScript 后阅读。</noscript></div>
+    <div id="message" role="status">
+      <noscript>请启用 JavaScript 后阅读。</noscript>
+      <span id="status"></span>
+      <button id="retry" hidden>重试</button>
+    </div>
     <article id="page" hidden>
       <header class="chapter">
         <div id="volume"></div>
         <h1 id="chapterTitle" tabindex="-1"></h1>
+        <a id="watch" class="watch" href="./#episode-1" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9.5 7.4v9.2l7-4.6z"/></svg>
+          <span id="watchTitle">看同名短剧第 1 集</span>
+        </a>
         <span class="ornament" aria-hidden="true">◇</span>
       </header>
       <div id="body"></div>
       <p id="ending"></p>
     </article>
     <footer>
-      <p>作品仅供在线阅读，著作权归原权利人所有</p>
+      <a id="endWatch" class="watch" href="./#episode-1" hidden>看同名短剧第 1 集　→</a>
+      <p id="rights">作品仅供在线阅读，著作权归原权利人所有</p>
       <nav aria-label="站点导航"><a href="./">作品展</a><a href="../">码字熊书架</a><a href="https://github.com/JvavNumOne/mazixiong" rel="noopener noreferrer" target="_blank">GitHub</a></nav>
     </footer>
   </main>
@@ -66,7 +75,19 @@
         </div>
         <button id="close" aria-label="关闭目录" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
       </header>
+      <div class="filters">
+        <input type="search" id="search" placeholder="输入章号或章节名" aria-label="按章号或章节名搜索" autocomplete="off" enterkeyhint="go" maxlength="100">
+        <div class="scope">
+          <select id="volumeFilter" aria-label="选择分卷"><option value="">全部卷</option></select>
+          <button id="locate">当前章</button>
+        </div>
+      </div>
       <nav id="list" aria-label="章节目录"></nav>
+      <div class="paging">
+        <button id="backPage">上一页</button>
+        <span id="matches" role="status"></span>
+        <button id="forwardPage">下一页</button>
+      </div>
       <small id="storageHint">阅读进度仅保存在此浏览器</small>
     </div>
   </dialog>
