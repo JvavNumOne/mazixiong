@@ -1,7 +1,7 @@
 import pg from 'pg';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { indexExistingChapters } from './writing-index.mjs';
+import { indexExistingChapters, indexWritingMemory } from './writing-index.mjs';
 
 export const digest = value => createHash('sha256').update(value).digest('hex');
 export const json = JSON.stringify;
@@ -28,7 +28,7 @@ export async function transaction(pool, workspace, work) {
 }
 
 export async function migrate(pool, { vector = process.env.LEAFDRAFT_VECTOR !== 'off' } = {}) {
-  const migrations = ['001_workspace.sql', '002_accounts_points.sql', '003_recharges.sql', '004_model_settings.sql', '005_local_codex.sql', '006_writing_index.sql', '007_drama_projects.sql', '008_drama_jobs.sql', '009_admin.sql', '010_super_admin.sql', '011_cinema.sql', '012_cinema_classics.sql'];
+  const migrations = ['001_workspace.sql', '002_accounts_points.sql', '003_recharges.sql', '004_model_settings.sql', '005_local_codex.sql', '006_writing_index.sql', '007_drama_projects.sql', '008_drama_jobs.sql', '009_admin.sql', '010_super_admin.sql', '011_cinema.sql', '012_cinema_classics.sql', '013_writing_memory.sql'];
   const vectorSql = vector ? await readFile(new URL('../db/vector.sql', import.meta.url), 'utf8') : '';
   await transaction(pool, null, async client => {
     await client.query('SELECT pg_advisory_xact_lock(612944317)');
@@ -39,6 +39,7 @@ export async function migrate(pool, { vector = process.env.LEAFDRAFT_VECTOR !== 
       if (!rowCount) {
         await client.query(await readFile(new URL(`../db/${name}`, import.meta.url), 'utf8'));
         if (name === '006_writing_index.sql') await indexExistingChapters(client);
+        if (name === '013_writing_memory.sql') await indexWritingMemory(client);
         if (name === '012_cinema_classics.sql') {
           const { seedClassics } = await import('./cinema-classics.mjs');
           await seedClassics(client);

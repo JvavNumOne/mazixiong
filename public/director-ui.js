@@ -153,6 +153,7 @@ export function mountDirector({ chapter, getBook, queueSave, toast, isBusy, jump
       const beats = outline.beats;
       const completed = new Set(verified ? readBeatEvidence(review.result?.coverage?.beatEvidence, outline, item.body).map(entry => entry.beat) : []);
       body.append(node('h4', '', '本章目标' + (beats.length ? ' · ' + completed.size + ' / ' + beats.length : '')), node('p', '', outline.goal));
+      if (outline.reward) body.append(node('h4', '', '读者期待'), node('p', '', outline.reward));
       for (const [index, beat] of beats.entries()) {
         const label = node('p', 'director-beat');
         label.append(completed.has(index + 1) ? iconNode('check') : node('span', '', index + 1), node('span', '', beat));

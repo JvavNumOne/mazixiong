@@ -93,7 +93,8 @@ for (const grouped of [false, true]) test('a whole-book run plans, revises, veri
   const answers = [
     first, { goal: '订契', steps: ['签字'], plotTerms: ['互相试探'] }, original,
     { summary: '退稿', issues: [], polish: { quote: original, instruction: '删掉评述，落到手印。' } },
-    accepted, review(turn, { evolution: { relations: [{ from: '宋迟', to: '方棠', label: '合伙人', detail: '共同押契', quote: turn }] } }),
+    accepted, review(turn, { ledger: [{ kind: 'gain', subject: '手印', detail: '获得双方签押的凭证', quote: turn }],
+      evolution: { relations: [{ from: '宋迟', to: '方棠', label: '合伙人', detail: '共同押契', quote: turn }] } }),
     next, { goal: '放船', steps: ['撤栏'], plotTerms: ['兑现誓言'] },
     '岸上的人挪开了脚。'.repeat(48) + finale, review(finale),
     { action: 'finish', reason: '通行恢复', endingEvidence: finale, finishEvidence: finale, bookPlan: { stage: 2, arcs: [], ending: '' } },
@@ -151,6 +152,7 @@ for (const grouped of [false, true]) test('a whole-book run plans, revises, veri
   assert.match(prompts[2], /渡口动作参考/);
   assert.match(prompts[4], /删掉评述/);
   assert.match(prompts[8], /合伙人/);
+  for (const index of [6, 8, 9]) assert.match(prompts[index], /获得双方签押的凭证/);
   const [result] = (await call('library')).books;
   if (grouped) {
     assert.deepEqual(result.chapters.map(c => c.volumeId), ['v1', 'v2']);

@@ -39,7 +39,7 @@ export function volumeProgress(book, chapter) {
     volume.goal && '本卷目标　' + clip(volume.goal, 110),
     volume.ending && '本卷收束条件　' + clip(volume.ending, 110),
     '卷纲是未来安排。以已写事实与章纲为准，本章只推进眼前的选择及后果，不能把卷末当成章末。',
-    target && written < target * 0.7 && '本卷仍有充足篇幅，展开冲突、铺垫与人物变化，保留卷末关键事件。避免跳跃概述或重复拉长。',
+    target && written < target * 0.7 && '本卷仍有充足篇幅，展开重要选择、人物变化和胜负带来的后果。铺垫成熟就兑现，勿为凑足篇幅拖延卷末关键事件。',
     target && written >= target * 0.9 && '本卷接近目标篇幅，优先兑现本卷承诺。用正文核实是否收束，不能仅凭字数转卷。',
   ].filter(Boolean).join('\n');
   return { volume, stage: index + 1, written, target, chapterNumber, prompt };

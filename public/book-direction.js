@@ -36,7 +36,7 @@ export function readBookPlan(value, volumeCount = 0) {
 export const chapterDirectorPrompt = `作者选择了写到全书完结。分清已写事实与将来安排。全书总字数含已有稿件，篇幅用于分配重要场面和后果，勿重演已写的事。
 第一次规划时，把全书脉络、作者限制和现有正文接起来。bookPlan.ending 写清主线最终结果、人物选择的代价和最后一个可见动作。bookPlan.arcs 从眼下尚未解决的事开始，短篇或接近完结可只需一段，长篇按转折安排三至八段。每段 name 简明且不重名，goal 写谁要改变什么，exit 写什么事件出现才算兑现。人物的选择要改变下一阶段能做的事。bookPlan.stage 从 1 开始。
 已有全书阶段计划后，bookPlan.ending 留空、bookPlan.arcs 返回空数组，bookPlan.stage 填本次要写的阶段编号。当前章或下一章的顶层 ending 仍要写出本章具体落点。不要重排或改写全书主线。
-每章只推进当前阶段里有代价的一步。核对最近的行动与结果，换人重演同一冲突时应改变筹码、视角或后果。只在 action=next 且本章已兑现阶段目标时才把 stage 增加 1，并用 stageEvidence 逐字引用本章中足以证明阶段完成的唯一连续原文 6 至 200 字。其余情况 stageEvidence 留空。
+每章推进当前阶段的因果。允许角色真正赢得成果、享受成果，也允许休整和关系变化。关键转折要让人物动用先前积累，改变后续选择，不要每章都靠受伤、牺牲或新增阻碍延迟兑现。核对最近的行动与结果，换人重演同一冲突时应改变筹码、视角或后果。只在 action=next 且本章已兑现阶段目标时才把 stage 增加 1，并用 stageEvidence 逐字引用本章中足以证明阶段完成的唯一连续原文 6 至 200 字。其余情况 stageEvidence 留空。
 在最后阶段检查主线、重要关系、待兑现的承诺与伏笔。收束关键后果，保留有意的留白。所有阶段和章纲均已兑现且最后一幕落在正文时才选 finish，stage 保持最后阶段，finishEvidence 逐字引用当前章末尾 650 字内证明终局的唯一连续原文 6 至 200 字。其他动作 finishEvidence 留空。到达目标字数仍有关键戏未写要集中收束，若结局已写下且明显短于目标则暂停说明，勿凑字或另起冲突。`;
 
 export const volumeDirectorPrompt = `全书已按作者卷纲划分阶段。卷号就是 bookPlan.stage，从 1 开始。bookPlan.arcs 必须返回空数组、bookPlan.ending 留空，禁止另拟阶段。顶层 ending 只写当前计划章节的具体落点。写到本章的自然收束就停，保留本卷尚未兑现的目标。

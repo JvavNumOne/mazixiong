@@ -3,7 +3,9 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { digest, HttpError, idempotent, json, object, requireId, transaction } from './database.mjs';
 import { readChapter, saveBook, saveChapter } from './library.mjs';
-import { readWritingBook } from './writing-library.mjs';
+import { automaticContext, auditCandidate } from '../public/automatic-context.js';
+import { mergeLedger } from '../public/story-ledger.js';
+import { readWritingBook, loadLedgerSources, verifyWritingSources } from './writing-library.mjs';
 import { enqueue, queues } from './queue.mjs';
 import { workspaceModels, modelStatus } from './model.mjs';
 import { emptyStoryMap, prepareStoryMap, writingMapFor } from '../public/story-map-data.js';
@@ -103,10 +105,17 @@ export function writingService(pool, queue, knowledge, options = {}) {
     return invoke(input, parameters);
   }
 
+  function recall(row, book, chapter, direction, focus) {
+    return automaticContext(book, chapter, direction, focus, selected => {
+      if (!selected.some(({ i }) => !book.chapters[i].body && book.chapters[i]._hasText)) return;
+      return transaction(pool, row.workspace_id, client => loadLedgerSources(client, row.workspace_id, book, selected));
+    });
+  }
+
   async function context(row, supplied) {
     const query = [row.input.instruction, supplied.companionDirection, supplied.chapterDirection].filter(Boolean).join(' ');
     const book = await transaction(pool, row.workspace_id, client =>
-      readWritingBook(client, row.workspace_id, row.book_id, row.chapter_id, query));
+      readWritingBook(client, row.workspace_id, row.book_id, row.chapter_id, query, row.kind === 'auto'));
     const index = book?.chapters.findIndex(item => item.id === row.chapter_id);
     const chapter = book?.chapters[index];
     if (!chapter || chapter._revision !== row.base_revision || book._revision !== row.book_revision) {
@@ -130,7 +139,9 @@ export function writingService(pool, queue, knowledge, options = {}) {
     const bookMap = bookContextFor(book, chapter, focus);
     const written = book.chapters.slice(0, index + 1).reduce((sum, entry) => sum + (entry._characterCount ?? count(entry.body)), 0);
     const direction = automatic && bookDirection(book, chapter, row.input.targetWords || 0, written);
+    const history = automatic && await recall(row, book, chapter, direction, focus);
     const input = {
+      ...history,
       title: book.title, chapter: chapter.title, bookPremise: book.premise, bookBeats: named(bookMap.beats),
       draft: chapter.body.slice(-14000), previous, instruction: bounded(supplied.instruction, 2500),
       companionDirection: bounded(supplied.companionDirection, 320), history: Array.isArray(supplied.history) ? supplied.history.slice(-12) : [],
@@ -235,6 +246,7 @@ export function writingService(pool, queue, knowledge, options = {}) {
       const { review, hookChanges, evolution } = result;
       const bookRow = (await client.query('SELECT revision FROM books WHERE workspace_id=$1 AND id=$2 FOR UPDATE', [row.workspace_id, book.id])).rows[0];
       if (bookRow?.revision !== task.book_revision) throw new HttpError(409, '全书设定已更新，自动创作已暂停。');
+      await verifyWritingSources(client, row.workspace_id, snapshot);
       const full = appendVisible(chapter.body, text, isDemo(row));
       const updated = { ...chapter, body: full };
       const body = chapter.body;
@@ -247,6 +259,7 @@ export function writingService(pool, queue, knowledge, options = {}) {
       input.storyMap = writingMapFor(book, updated);
       chapter.body = full;
       input.hooks = hooksForWriting(book, chapter);
+      review.ledger = mergeLedger(input.memory?.ledger, review.ledger, full);
       review.storyNotes = mergeStoryNotes(input.memory?.storyNotes, review.storyNotes);
       data.writingReview = {
         length: full.length, digest: digest(full), settings: settingsDigest(input), result: review,
@@ -289,6 +302,7 @@ export function writingService(pool, queue, knowledge, options = {}) {
       const { book, chapter, index } = snapshot;
       const bookRow = (await client.query('SELECT revision FROM books WHERE workspace_id=$1 AND id=$2 FOR UPDATE', [row.workspace_id, book.id])).rows[0];
       if (bookRow?.revision !== row.book_revision) throw new HttpError(409, '全书设定已更新。');
+      await verifyWritingSources(client, row.workspace_id, snapshot);
       const locked = await readChapter(client, row.workspace_id, book.id, chapter.id, true);
       if (locked.revision !== row.base_revision) throw new HttpError(409, '正在写的章节有新修改。');
       let next = plan.action === 'next' ? book.chapters[index + 1] : chapter;
@@ -378,6 +392,7 @@ export function writingService(pool, queue, knowledge, options = {}) {
             [row.workspace_id, book.id])).rows[0]?.revision;
           const locked = await readChapter(client, row.workspace_id, book.id, chapter.id, true);
           if (locked.revision !== current.base_revision || revision !== current.book_revision) throw new HttpError(409, '完结检查时书稿已变化，请重新核对。');
+          await verifyWritingSources(client, row.workspace_id, snapshot);
           let bookRevision = current.book_revision;
           if (stageBookPlan(book, plan, snapshot.direction)) {
             const { id, _position: position, _revision: expectedRevision, chapters, ...data } = book;
@@ -440,6 +455,11 @@ export function writingService(pool, queue, knowledge, options = {}) {
         if (current.state !== 'running' || current.checkpoint.generation !== row.checkpoint.generation) throw new HttpError(409, '创作已暂停。');
         return event(client, current, { phase: 'reviewing', chapterId: chapter.id, goal: plan.goal, plotDirection: selection });
       });
+      // A draft can mention an object, old incident or character that the
+      // outline never named. Re-rank after generation, including on resume.
+      Object.assign(input, await recall(row, book, chapter, snapshot.direction,
+        [text, plan.goal, input.chapterDirection].join('\n')));
+      signal.throwIfAborted();
       let result;
       try {
         result = await runModel(row, 'review', { ...input, repair: '', references: [], plan, segment: text }, { signal });
@@ -450,6 +470,7 @@ export function writingService(pool, queue, knowledge, options = {}) {
         throw error;
       }
       if (!result?.review || !Array.isArray(result.review.issues)) throw new Error('没有收到小节核对结果。');
+      auditCandidate(book.chapters, index, text, result);
       const { issues } = result.review;
       // Only a grounded, actionable flaw may trigger a fresh draft. Keep the
       // earlier manuscript and graph untouched until the second pass succeeds.

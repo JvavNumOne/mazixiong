@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { rebaseChapterHooks } from '../public/book-hooks.js';
 import { digest, HttpError, idempotent, json, object, requireId, transaction } from './database.mjs';
-import { writingIndex } from './writing-index.mjs';
+import { writingIndex, writingMemory } from './writing-index.mjs';
 
 const sourceTypes = new Set(['edit', 'ai', 'restore', 'import']);
 const MAX_BODY = 1024 * 1024;
@@ -89,12 +89,12 @@ export async function saveChapter(client, workspace, change, source = 'edit') {
   const index = writingIndex(data, change.body);
   const statement = row
     ? `UPDATE chapters SET position=$4,body=$5,data=$6,revision=revision+1,updated_at=now(),
-         writing_title=$7,writing_count=$8,writing_has_text=$9,writing_terms=array_to_tsvector($10::text[])
+         writing_title=$7,writing_count=$8,writing_has_text=$9,writing_terms=array_to_tsvector($10::text[]),writing_memory=$11
        WHERE workspace_id=$1 AND book_id=$2 AND id=$3 RETURNING revision`
-    : `INSERT INTO chapters(workspace_id,book_id,id,position,body,data,writing_title,writing_count,writing_has_text,writing_terms)
-       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,array_to_tsvector($10::text[])) RETURNING revision`;
+    : `INSERT INTO chapters(workspace_id,book_id,id,position,body,data,writing_title,writing_count,writing_has_text,writing_terms,writing_memory)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,array_to_tsvector($10::text[]),$11) RETURNING revision`;
   const revision = (await client.query(statement, [...values, change.position, change.body, json(data),
-    index.title, index.characters, index.written, index.terms])).rows[0].revision;
+    index.title, index.characters, index.written, index.terms, json(writingMemory(data, change.body))])).rows[0].revision;
   if (!row || row.body !== change.body || source === 'restore') {
     await client.query(`INSERT INTO chapter_revisions(workspace_id,book_id,chapter_id,revision,body,data,source)
       VALUES($1,$2,$3,$4,$5,$6,$7)`, [...values, revision, change.body, json(data), sourceTypes.has(source) ? source : 'edit']);

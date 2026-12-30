@@ -12,6 +12,7 @@ import { chapterSectionLimit, isChapterStatusQuestion } from './public/writing-i
 import { applyRevisionEdits, locateRevisionEdits } from './public/revision-edits.js';
 import { hookQuoteLimit, uniqueOccurrence } from './public/book-hooks.js';
 import { missingBeats, readBeatEvidence, readChapterOutline, readStoryArchive } from './public/story-continuity.js';
+import { checkFinale, describeLedger, finaleItems, readEvidence } from './public/story-ledger.js';
 import { readEvolution, readProposals } from './public/evolution-evidence.js';
 import { plotMenu } from './public/plot-direction.js';
 import { plotContext, plotNotes, selectDirection } from './public/story-tools.js';
@@ -85,7 +86,7 @@ const publicFiles = new Map([
   ...['mark', 'atlas-land', 'landmarks', 'ginkgo-ink'].map(name => [`/assets/${name}.svg`, [`assets/${name}.svg`, 'image/svg+xml']]),
   ['/assets/brush.ttf', ['assets/brush.ttf', 'font/ttf']],
   ['/assets/brush-OFL.txt', ['assets/brush-OFL.txt', 'text/plain; charset=utf-8']],
-  ...['app', 'manuscript', 'volume-data', 'volume-ui', 'folio', 'folio-index', 'atlas', 'atlas-data', 'atlas-places', 'atlas-ranges', 'atlas-picker', 'model-settings', 'model-presets', 'cloud', 'recharge', 'icons', 'knowledge', 'plots', 'seed', 'ui', 'story-map', 'story-canvas', 'story-map-data', 'story-context', 'director-ui', 'book-direction', 'plot-direction', 'story-tools', 'settings-tools', 'story-evolution', 'evolution-ui', 'evolution-evidence', 'library', 'library-data', 'reading-catalog', 'reading-catalog-ui', 'book-companion', 'companion-position', 'stream-packets', 'story-continuity', 'writing-intent', 'writing-quality', 'revision-edits', 'book-hooks', 'book-hook-ui'].map(name => [`/${name}.js`, [`${name}.js`, 'text/javascript; charset=utf-8']]),
+  ...['app', 'manuscript', 'volume-data', 'volume-ui', 'folio', 'folio-index', 'atlas', 'atlas-data', 'atlas-places', 'atlas-ranges', 'atlas-picker', 'model-settings', 'model-presets', 'cloud', 'recharge', 'icons', 'knowledge', 'plots', 'seed', 'ui', 'story-map', 'story-canvas', 'story-map-data', 'story-context', 'director-ui', 'book-direction', 'plot-direction', 'story-tools', 'settings-tools', 'story-evolution', 'evolution-ui', 'evolution-evidence', 'library', 'library-data', 'reading-catalog', 'reading-catalog-ui', 'book-companion', 'companion-position', 'stream-packets', 'story-continuity', 'story-ledger', 'cast-arcs', 'narrative-pace', 'automatic-context', 'writing-intent', 'writing-quality', 'revision-edits', 'book-hooks', 'book-hook-ui'].map(name => [`/${name}.js`, [`${name}.js`, 'text/javascript; charset=utf-8']]),
   ['/assets/favicon.png', ['assets/favicon.png', 'image/png']],
   ['/assets/ginkgo.jpg', ['assets/ginkgo.jpg', 'image/jpeg']],
   ['/assets/book-desk.jpg', ['assets/book-desk.jpg', 'image/jpeg']],
@@ -93,7 +94,7 @@ const publicFiles = new Map([
   ['/assets/book-companion-walk.png', ['assets/book-companion-walk.png', 'image/png']],
 ]);
 
-const editorPrompt = `你是中文小说的共同作者。你的回答会直接追加到正在写的章节中。第一字起就写小说正文。省略对作者的回复、完章判断、写作建议、标题、说明和原文复述。按已经明确的写作计划推进一个叙事动作，在自然的段落落点停住。
+const editorPrompt = `你是中文小说的共同作者。你的回答会直接追加到正在写的章节中。第一字起就写小说正文。省略对作者的回复、完章判断、写作建议、标题、说明和原文复述。按已经明确的写作计划推进眼下的场面，在自然的段落落点停住。
 保持当前场景的视角、人称、角色和已经发生的事实。用动作、具体物品和有潜台词的对白推进眼下这场戏。在已有正文截在半句时，直接从紧接着的字写起，接自然后推进后续剧情。
 读到较早的正文证据时，按章节顺序理解人物状态；身份、阵营、伤亡、地点或职权发生变化，要先交代使它改变的事件。通过当场的决定和后果兑现本章目标，别用一句总结代替关键冲突。已经赢过的一类争执，换立场、风险或结果才值得再写一场。
 每次续写先通读整份「本章设定」。其中的人物、关系、地点、场景、世界观、情节脉络和自定义条目共同约束本章。本章设定优先于全书默认背景。未出场的人物、待用场景和后续安排也应保留；本轮只写眼下需要发生的那一步。
@@ -105,7 +106,7 @@ const craftInstructions = {
   master: '先核对本节视角、人物利害和事件发生的顺序。让关键选择在场面中产生可见后果。对白为人物自己的目的服务，压掉复述和套话。采用与本节计划及原著设定相容的审校意见，严守篇幅和收束点。',
 };
 const sceneReviewSchema = { type: 'object', properties: { guidance: { type: 'string' } }, required: ['guidance'], additionalProperties: false };
-const sceneReviewPrompt = `你是小说的场景编辑。只审这一次将要写的动作。根据前文证据找最影响成稿的一个风险，再给一到两条可执行的写法，优先考虑人物动机、冲突的代价、能让读者看见的后果和合适的停笔点。维护作者要求的方向、原有事实、视角和篇幅。不能改剧情目标、引入新设定、抢写后续情节或审阅一段尚未生成的正文。把简明的编辑建议放在 JSON 的 guidance 字段里，不写小说。`;
+const sceneReviewPrompt = `你是小说的场景编辑。只审这一次将要写的动作。根据前文证据找最影响成稿的一个风险，再给一到两条可执行的写法，优先考虑人物动机、已有积累如何派上用场、能让读者看见的后果和合适的停笔点。维护作者要求的方向、原有事实、视角和篇幅。不能改剧情目标、引入新设定、抢写后续情节或审阅一段尚未生成的正文。把简明的编辑建议放在 JSON 的 guidance 字段里，不写小说。`;
 
 function writingSignal(controller, quality, timeout) {
   return AbortSignal.any([controller.signal, AbortSignal.timeout(timeout * writingQualities[quality].timeoutScale)]);
@@ -161,9 +162,11 @@ function writingRequest(input, prefix, plan, { includeScope = true, includeBook 
     if (related.length) sections.push(`【全书关联资料 · 节选】\n${related.join('\n\n')}`);
   }
   if (input.automatic) {
+    if (input.ledger.length) sections.push('【跨章事实 · 据原文核对】旧事经过勿改写。失效的物品或权力需有明确重获依据。摘要和称呼仅供定位，同名、回忆、传言须辨别。\n' + describeLedger(input.ledger));
+    if (input.guidance) sections.push('【长篇审读建议 · 服从作者设定和正文】\n' + input.guidance);
     const candidates = settingSections(readWritingMap(input.proposals), '拟引入的');
     if (candidates.length) {
-      sections.push(`【待登场提案 · 尚未发生】\n${candidates.join('\n')}\n按本节计划决定是否引入。写到相应事件时，自然点明新人的名字和所在地点，让其诉求通过行动显露，写出转场的路径与代价。已经登场的以正文为准，不重复介绍。提案无法作为核对证据。`);
+      sections.push(`【待登场提案 · 尚未发生】\n${candidates.join('\n')}\n按本节计划决定是否引入。写到相应事件时，自然点明新人的名字和所在地点，让其诉求通过行动显露，交代必要的转场路径。已经登场的以正文为准，不重复介绍。提案无法作为核对证据。`);
     }
   }
   if (input.hooks.length) {
@@ -190,7 +193,10 @@ function writingRequest(input, prefix, plan, { includeScope = true, includeBook 
   if (input.chapterDirection) sections.push(`本轮全章方向（已经写出的动作不再重演）\n${input.chapterDirection}`);
   if (input.chapterOutline) {
     const checked = new Map(input.beatEvidence.map(item => [item.beat, item.quote]));
-    const { ending, turn, beats } = input.chapterOutline;
+    const { ending, turn, beats, reward, tempo } = input.chapterOutline;
+    if (input.automatic && reward) sections.push('本章读者期待与回报（按对应事件的进度落实，勿照抄或提早揭底）\n' + reward);
+    if (input.automatic && tempo === 'climax') sections.push('本章为关键场面。写清转折为何此时发生，给受影响的人作出反应和选择的时间，勿匆忙概述。');
+    if (input.automatic && tempo === 'brief') sections.push('本章从简。手续与重复过程带过，一旦落点成立即收章，不另起一轮障碍。');
     sections.push(`本章必写事件（仅有已核实原文的才标完成）\n${beats.map((beat, index) => {
       const quote = checked.get(index + 1);
       return `${index + 1}. ${beat}${quote ? `〔已核实：「${quote}」〕` : '〔待核实〕'}`;
@@ -198,7 +204,10 @@ function writingRequest(input, prefix, plan, { includeScope = true, includeBook 
   }
   if (plan) {
     sections.push(`本节写作计划\n${describePlan(plan)}`);
-    sections.push(input.chapterSection
+    if (input.automatic) sections.push('让人物尽早做出会改变局面的事。若多段动作都在证明同一处危险、困难或伤势，选最有用的一处，随后写人物怎么利用或应对它。关键招法、推理和选择造成的连锁后果要让人看懂。');
+    sections.push(input.automatic && input.chapterOutline?.tempo === 'brief'
+      ? '只写当下必要的变化，通常一至三百字即可。篇幅服从作者明确要求，不必凑字。'
+      : input.chapterSection
       ? '只输出本节，默认约四百至七百汉字。计划规定了句数或篇幅时优先服从计划。'
       : '这次只输出一小段，默认约两百至三百五十汉字。计划规定了句数或篇幅时优先服从计划。');
     return sections.join('\n\n');
@@ -253,6 +262,9 @@ function cleanWritingInput(input) {
   return {
     writingQuality: normalizeWritingQuality(input.writingQuality),
     automatic: input.automatic === true,
+    chapterNumber: Number.isSafeInteger(input.chapterNumber) && input.chapterNumber > 0 ? input.chapterNumber : 0,
+    ledger: input.automatic === true ? readEvidence(input.ledger) : [],
+    guidance: input.automatic === true ? string(input.guidance, 2000) : '',
     authorDirection: input.automatic === true ? string(input.authorDirection, 2500) : '',
     plotContext: plotContext(input.plotContext || { plots: input.plots }, input.plotContext?.previous),
     plotReason: string(input.plotReason, 160),
@@ -273,7 +285,8 @@ function cleanWritingInput(input) {
       const id = string(hook?.id, 80);
       const title = string(hook?.title, 48);
       if (!id || !title || !['open', 'resolved', 'later'].includes(hook.state)) return [];
-      return [{ id, title, state: hook.state, chapter: string(hook.chapter, 60), quote: string(hook.quote, 260), note: string(hook.note, 240) }];
+      const origin = Number.isSafeInteger(hook.origin) && hook.origin >= 0 ? hook.origin : Number.MAX_SAFE_INTEGER;
+      return [{ id, title, state: hook.state, origin, chapter: string(hook.chapter, 60), quote: string(hook.quote, 260), note: string(hook.note, 240) }];
     }) : [],
     dialogue: dialogueContext(input.history),
     storyArchive: readStoryArchive(input.storyArchive),
@@ -293,7 +306,8 @@ function modelStream(input, plan, signal, guidance) {
   const unfinished = input.draft.trim() && !/[。！？.!?…」』”’）)\n]\s*$/.test(input.draft);
   // DeepSeek's prefix completion route is kept for the fast, non-thinking path.
   const prefix = !personalModel() && isDeepSeek && quality === 'quick' && unfinished ? input.draft : '';
-  const instructions = [editorPrompt, craftInstructions[quality]].filter(Boolean).join('\n\n');
+  const instructions = [editorPrompt, craftInstructions[quality], input.automatic &&
+    '按本章承诺选择详略。熟悉的步骤写变化，关键的输赢给行动、反应和后果。切勿把诊断、词频或编辑意见写进小说。不得凭旁白更改旧事经过或重置已消耗的资源。'].filter(Boolean).join('\n\n');
   const prompt = [writingRequest(input, prefix, plan), guidance && `本节编辑建议（不得改变已定目标）\n${guidance}`].filter(Boolean).join('\n\n');
   if (usingCodex()) return removeDraftEcho(codexStream(prompt, instructions, signal, { effort: writingQualities[quality].effort }), input.draft);
   const stream = chatStream([{ role: 'system', content: instructions }, { role: 'user', content: prompt }], signal, { prefix, quality });
@@ -604,12 +618,14 @@ async function planAutomaticChapter(request, response) {
   response.once('close', () => controller.abort());
   const signal = writingSignal(controller, input.writingQuality, 120000);
   try {
+    const checklist = finaleItems(input);
     const nextTitle = typeof body.next?.title === 'string' ? body.next.title.slice(0, 60) : '';
     const recent = (Array.isArray(body.recent) ? body.recent : []).slice(-5).map(entry =>
       typeof entry === 'string' ? entry.slice(0, 900) : '').filter(Boolean);
     const context = [
       writingRequest(input, false, null, { includeScope: false, includeBook: true }),
       plotNotes(input.plotContext), '本次可选的脑洞词库（各组名称是分类）\n' + plotMenu(),
+      checklist.length && '终局核对清单（仅拟完结时逐项填写 finale，引用兑现时的原句，不能重复埋设原句）\n' + checklist.map((t, i) => (i+1) + '. ' + t.title).join('\n'),
       input.recentStage && `近期出场与地点记录（观察叙事惯性，不按次数决定去留）\n${input.recentStage}`,
       recent.length && `更早章节的正文记录\n${recent.join('\n\n')}`,
       Number.isSafeInteger(body.writtenCharacters) && body.writtenCharacters > 0 && `全书已写约 ${body.writtenCharacters} 字。参考作者的篇幅要求安排场景和阶段进展，字数本身不能判定全书写完，也不要为了凑数重演同一场戏。`,
@@ -626,6 +642,10 @@ async function planAutomaticChapter(request, response) {
       extra ? wholeBookSchema : automaticChapterSchema, whole ? 5000 : 3600, signal, input.writingQuality);
     const plan = readAutomaticChapterPlan(proposal);
     if (!plan) throw new Error('模型没有给出可执行的整章计划，请重试。');
+    if (plan.action === 'finish') {
+      const reason = checkFinale(input, checklist, proposal.finale);
+      if (reason) return sendJson(response, 200, { plan: { action: 'pause', reason } });
+    }
     if (extra) {
       plan.bookPlan = readBookPlan(proposal.bookPlan, volumeCount);
       for (const key of ['stageEvidence', 'finishEvidence']) {
@@ -831,6 +851,7 @@ async function reviewSegment(request, response) {
       ? '本轮以写完当前章为目标。核对整章计划中每个必须发生的事件和指定结尾动作是否已在正文中落地。只在必要情节都已落实、正文确实到达指定或自然章末且无冲突时，chapterComplete 为 true。缺少必要情节时，next 指出紧接着应落实的安排。endingEvidence 逐字引用新增正文最后一段至少六个字的连续原文作为收束证据。保留有意留给以后章节的伏笔。'
       : '只有作者明确写过章末安排，且本节正文已经写到该处时，chapterComplete 才为 true。endingEvidence 原样引用作者明确的章末安排。';
     const instructions = [segmentReviewerPrompt, closureRule, input.automatic && evolutionPrompt,
+      input.automatic && input.chapterOutline?.reward && '仅在本节涉及对应事件或即将收章时核对本章应兑现的回报。已满足、留待下章或作者有意留白时不加戏。关键的选择和后果若只被概述，建议在当前场面落实，不得以新危机冲掉已有成果。',
       '若要继续，本节已经兑现的手法不再照搬。next.plotTerms 从下列词库中选 1 到 2 个适合下一动作的原词。next.plotReason 简述具体用法。完章留空。',
       plotNotes(input.plotContext), plotMenu(true)].filter(Boolean).join('\n');
     const result = await segmentJson(`${context}\n\n刚写入书页的新增正文（核对对象）\n${segment}`, instructions,
@@ -843,7 +864,8 @@ async function reviewSegment(request, response) {
     ].filter(Boolean);
     const review = readSegmentReview(result, 'live', authoredEndings, input.chapterSection ? segment : '', {
       outline: input.chapterOutline, beatEvidence: input.beatEvidence, draft: input.draft, segment,
-      earlierText: [input.draft, input.previous, ...input.storyArchive.map(entry => entry.quote)],
+      ...(input.automatic && { ledger: input.ledger }),
+      earlierText: [input.draft, input.previous, ...input.storyArchive.map(entry => entry.quote), ...input.ledger.map(entry => entry.quote)],
     });
     if (!review) throw new Error('模型没有返回完整的核对结果，可以重新核对。');
     const hookChanges = review.issues.length ? undefined : readHookChanges(result?.hookChanges, segment, input.hooks);

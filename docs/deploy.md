@@ -29,7 +29,9 @@ npm run db:migrate
 
 ## 容器部署
 
-升级整书创作功能时同步更新 Web、API 和 Worker。沿用现有数据库的书稿、任务检查点与事件字段，已完成 006 迁移的实例无需为此功能另建表。保持 Worker 和队列服务运行，让等待每日额度恢复的整书任务能按时再次执行。
+升级账号版时，请先用新版代码执行 `npm run db:migrate`，再更新 API、Worker 和 Web。迁移 013 为章节增加 `writing_memory` 字段，分批读取已有正文、人物卡和有效审稿记录来建立检索索引，不调用模型，不改正文和章节版本。大书库请预留迁移时间。独立本机版只需重启服务并刷新网页。
+
+保持 Worker 和队列服务运行，让等待每日额度恢复的整书任务能按时再次执行。
 
 1. 复制 `.env.online.example` 为 `.env.online`。填正式域名、JWT 签名密钥、数据库密码、私有 S3 兼容桶及其访问凭据。按需配置平台 DeepSeek Key 和下文的个人模型加密密钥，生产环境至少配置一种。使用托管 Embedding 或自托管兼容接口时填写 `EMBEDDING_URL`、`EMBEDDING_KEY`、`EMBEDDING_MODEL`。
 2. 需要附加工作账号登录时，配置 OIDC；回调地址使用 `https://<域名>/api/v1/auth/callback`。身份提供商须签发可验证且已验证的邮箱声明。私有对象桶启用针对正式站点的 PUT CORS，允许 `Content-Type`，并允许浏览器上传带长度签名的文件；签名有效期五分钟，资料上限 5 MB。

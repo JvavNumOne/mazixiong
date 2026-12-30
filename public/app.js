@@ -24,6 +24,8 @@ import { streamPackets } from './stream-packets.js';
 import { chapterSectionLimit, isChapterStatusQuestion } from './writing-intent.js';
 import { applyRevisionEdits } from './revision-edits.js';
 import { applyReviewedHooks, hooksForWriting, rebaseChapterHooks } from './book-hooks.js';
+import { automaticContext, auditCandidate } from './automatic-context.js';
+import { mergeLedger } from './story-ledger.js';
 import { mountBookHooks } from './book-hook-ui.js';
 import { mergeStoryNotes, outlineKey, readChapterOutline, selectStoryArchive } from './story-continuity.js';
 import { normalizeWritingQuality, writingQualities } from './writing-quality.js';
@@ -1028,8 +1030,8 @@ function automaticOutlineText(outline) {
 }
 
 function showAutomaticOutline(item) {
-  const { goal, beats, ending, turn } = item.autoOutline;
-  showWritingCheck('本章安排', goal, { notes: [...beats, ...(turn ? [turn] : []), `章末 · ${ending}`] });
+  const { goal, beats, ending, turn, reward } = item.autoOutline;
+  showWritingCheck('本章安排', goal, { notes: [...beats, ...(turn ? [turn] : []), ...(reward ? ['读者期待 · ' + reward] : []), `章末 · ${ending}`] });
 }
 
 function clearAutomaticWriting() {
@@ -1071,6 +1073,8 @@ async function advanceAutomaticWriting(job, justFinished = false) {
     const input = writingContext(item, draft, map, '');
     const writtenCharacters = story.chapters.slice(0, story.chapters.indexOf(item) + 1).reduce((total, ch) => total + characterCount(ch.body), 0);
     const direction = bookDirection(story, item, 0, writtenCharacters);
+    Object.assign(input, await automaticContext(story, item, direction, job.direction || automaticOutlineText(item.autoOutline)));
+    signal.throwIfAborted();
     const response = await fetch('/api/auto-chapter', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
       body: JSON.stringify({
@@ -1335,6 +1339,17 @@ function beginReview(session) {
   checkSegment(session, segment);
 }
 
+// The standalone editor streams into the page before review. Always compare
+// the new passage to the unmodified prefix, never to itself.
+function localHistory(item, draft) {
+  const index = story.chapters.indexOf(item);
+  const chapter = { ...item, body: draft };
+  const book = { ...story, chapters: story.chapters.slice() };
+  book.chapters[index] = chapter;
+  const written = book.chapters.slice(0, index + 1).reduce((n, ch) => n + characterCount(ch.body), 0);
+  return { index, book, chapter, direction: bookDirection(book, chapter, 0, written) };
+}
+
 async function checkSegment(session, segment) {
   const { item, input } = session;
   clearInterval(session.timer);
@@ -1347,9 +1362,13 @@ async function checkSegment(session, segment) {
   try {
     if (session.cloudSettled) await session.cloudSettled;
     signal.throwIfAborted();
+    const passage = draft.slice(segment.start, segment.end);
+    const before = segment.automatic && localHistory(item, draft.slice(0, segment.start));
+    if (before) Object.assign(input, await automaticContext(before.book, before.chapter, before.direction,
+      [passage, segment.plan?.goal, input.chapterDirection].join('\n')));
     const response = await fetch('/api/review', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
-      body: JSON.stringify({ ...input, instruction: '', companionDirection: '', references: [], plan: segment.plan, segment: draft.slice(segment.start, segment.end) }),
+      body: JSON.stringify({ ...input, instruction: '', companionDirection: '', references: [], plan: segment.plan, segment: passage }),
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || !result?.review?.summary || !Array.isArray(result.review.issues)) {
@@ -1358,6 +1377,10 @@ async function checkSegment(session, segment) {
     const digest = await writingDigest(draft);
     if (run !== session || signal.aborted || item.body !== draft) return;
     const review = result.review;
+    if (before) auditCandidate(before.book.chapters, before.index, passage, result);
+    if (segment.automatic || input.memory?.ledger) {
+      review.ledger = mergeLedger(input.memory?.ledger, review.issues.length ? [] : review.ledger, draft);
+    }
     review.storyNotes = mergeStoryNotes(input.memory?.storyNotes, review.storyNotes);
     if (!review.issues.length) {
       const hooks = applyReviewedHooks(story, item, segment.start, segment.end, result.hookChanges);
@@ -1503,6 +1526,11 @@ async function startWriting(companionDirection = '', progress) {
         storyArchiveFor(item, draft, storyMap, instruction || companionDirection || progress.direction),
       ]);
       signal.throwIfAborted();
+      if (input.automatic) {
+        const before = localHistory(item, draft);
+        Object.assign(input, await automaticContext(before.book, before.chapter, before.direction, progress.direction));
+        signal.throwIfAborted();
+      }
       input.references = references;
       input.memory = checkpoint?.result;
       input.storyArchive = storyArchive;

@@ -9,11 +9,16 @@ export function readChapterOutline(value) {
   const goal = short(value?.goal, 200);
   const ending = short(value?.ending, 240);
   const beats = Array.isArray(value?.beats) ? value.beats.slice(0, 4).map(beat => short(beat, 180)).filter(Boolean) : [];
-  return goal && beats.length && ending ? { goal, beats, ending, turn: short(value.turn, 280) } : null;
+  const reward = short(value?.reward, 160);
+  const tempo = ['brief', 'scene', 'climax'].includes(value?.tempo) ? value.tempo : '';
+  return goal && beats.length && ending ? { goal, beats, ending, turn: short(value.turn, 280),
+    ...(reward && { reward }), ...(tempo && { tempo }) } : null;
 }
 
 export function outlineKey(outline) {
-  return JSON.stringify([outline.goal, outline.beats, outline.ending]);
+  const parts = [outline.goal, outline.beats, outline.ending];
+  if (outline.reward || outline.tempo) parts.push(outline.reward || '', outline.tempo || '');
+  return JSON.stringify(parts);
 }
 
 export function readBeatEvidence(value, outline, text) {

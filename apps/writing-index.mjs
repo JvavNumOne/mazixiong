@@ -1,3 +1,7 @@
+import { createHash } from 'node:crypto';
+import { castNamesForChapter } from '../public/cast-arcs.js';
+import { ledgerCues } from '../public/story-ledger.js';
+
 // Explicit bigrams keep Chinese names searchable in PostgreSQL databases
 // without a Chinese dictionary. Only letters and numbers enter the tsquery.
 export function writingTerms(text, limit) {
@@ -39,6 +43,34 @@ export async function indexExistingChapters(client) {
       await client.query(`UPDATE chapters c SET writing_title=i.title, writing_count=i.characters,
           writing_has_text=i.written, writing_terms=array_to_tsvector(i.terms)
         FROM jsonb_to_recordset($2::jsonb) i(book_id text, id text, title text, characters int, written bool, terms text[])
+        WHERE c.workspace_id=$1 AND c.book_id=i.book_id AND c.id=i.id`, [id, JSON.stringify(updates)]);
+    }
+  }
+  await client.query("SELECT set_config('leafdraft.workspace', '', true)");
+}
+
+// Rebuild on every manuscript save, including restore and import. Never accept
+// supplied search metadata or treat an outline as an event in the novel.
+export function writingMemory(data, body) {
+  const chapter = { ...data, body };
+  const review = chapter.writingReview;
+  const valid = Number.isSafeInteger(review?.length) && review.length > 0 && review.length <= body.length &&
+    createHash('sha256').update(body.slice(0, review.length)).digest('hex') === review.digest;
+  const cast = castNamesForChapter(chapter);
+  return { ...(cast.length && { cast }), cues: valid ? ledgerCues({ ...chapter, body: body.slice(0, review.length) }) : [] };
+}
+
+export async function indexWritingMemory(client) {
+  const { rows } = await client.query('SELECT id FROM workspaces');
+  for (const { id } of rows) {
+    await client.query("SELECT set_config('leafdraft.workspace', $1, true)", [id]);
+    for (;;) {
+      const batch = await client.query(`SELECT id,book_id,data,body FROM chapters
+        WHERE workspace_id=$1 AND writing_memory IS NULL LIMIT 64`, [id]);
+      if (!batch.rowCount) break;
+      const updates = batch.rows.map(row => ({ book_id: row.book_id, id: row.id, memory: writingMemory(row.data, row.body) }));
+      await client.query(`UPDATE chapters c SET writing_memory=i.memory
+        FROM jsonb_to_recordset($2::jsonb) i(book_id text, id text, memory jsonb)
         WHERE c.workspace_id=$1 AND c.book_id=i.book_id AND c.id=i.id`, [id, JSON.stringify(updates)]);
     }
   }

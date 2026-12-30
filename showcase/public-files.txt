@@ -25,11 +25,13 @@ atlas-places.js
 atlas-ranges.js
 atlas.css
 atlas.js
+automatic-context.js
 book-companion.css
 book-companion.js
 book-direction.js
 book-hook-ui.js
 book-hooks.js
+cast-arcs.js
 cinema.html
 classic-shelf.css
 classic-shelf.js
@@ -104,6 +106,7 @@ library-data.js
 library.css
 library.js
 manuscript.js
+narrative-pace.js
 plot-direction.js
 plots.js
 reading-catalog-ui.js
@@ -113,6 +116,7 @@ story-canvas.js
 story-context.js
 story-continuity.js
 story-evolution.js
+story-ledger.js
 story-map-data.js
 story-map.css
 story-map.js
