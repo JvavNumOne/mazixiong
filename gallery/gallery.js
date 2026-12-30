@@ -38,7 +38,15 @@ function describe(description) {
   return p;
 }
 
-function addBook(book) {
+function progress(book) {
+  try {
+    const { chapter } = JSON.parse(localStorage.getItem('mazixiong-gallery:reader:progress:' + book.id));
+    if (Number.isInteger(chapter) && chapter >= 0 && chapter < book.chapters) return chapter + 1;
+  } catch { /* No stored chapter. */ }
+  return 0;
+}
+
+function addBook(book, hasEpisode) {
   const card = element('article');
   const visual = element('div', 'visual');
   visual.setAttribute('aria-hidden', 'true');
@@ -61,7 +69,25 @@ function addBook(book) {
   const link = element('a', '', book.title);
   link.href = './reader.html?book=' + book.id;
   title.append(link);
-  details.append(meta, title, describe(book.description), element('span', 'read', '开始阅读　→'));
+  const saved = progress(book);
+  const label = saved ? '续读第 ' + saved + ' 章' : '开始阅读';
+  if (book.id === 'dujie') {
+    card.className = 'featured';
+    const heading = element('div', 'edition');
+    heading.append(element('span', 'seal', '完结'), document.createTextNode(hasEpisode ? '八卷全本　·　同名短剧原著' : '八卷全本'));
+    const actions = element('div', 'actions');
+    const open = element('a', 'open-book', saved ? label : '读第一章　→');
+    open.href = link.href;
+    actions.append(open);
+    if (hasEpisode) {
+      const watch = element('a', 'watch', '看短剧第 1 集');
+      watch.href = '#episode-1';
+      actions.append(watch);
+    }
+    details.append(heading, title, meta, element('p', '', book.description), actions);
+  } else {
+    details.append(meta, title, describe(book.description), element('span', 'read', label + '　→'));
+  }
   card.append(visual, details);
   $('cards').append(card);
 }
@@ -71,13 +97,21 @@ function duration(seconds) {
   return String(mins).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 }
 
-function showDrama(drama, episodes) {
+function showDrama(drama, episodes, original) {
   const player = $('player');
   const buttons = [];
   let selected;
   $('showTitle').textContent = drama.title;
   $('synopsis').textContent = drama.description || '';
   $('filmCount').textContent = episodes.length + ' 集';
+  if (original) {
+    $('readOriginal').hidden = false;
+    const saved = progress(original);
+    if (saved) {
+      $('resume').textContent = '续读第 ' + saved + ' 章';
+      $('resume').hidden = false;
+    }
+  }
   const update = () => {
     $('current').textContent = (player.paused ? '已选' : '正在播放') + ' · 第 ' + selected.number + ' 集';
   };
@@ -89,6 +123,10 @@ function showDrama(drama, episodes) {
     for (const button of buttons) button.removeAttribute('aria-current');
     buttons[index].setAttribute('aria-current', 'true');
     selected = episode;
+    if (original && [1, 2, 3].includes(Number(episode.number))) {
+      $('readChapter').href = './reader.html?book=dujie&chapter=' + episode.number;
+      $('readChapter').textContent = '读原著第 ' + episode.number + ' 章　→';
+    }
     player.setAttribute('aria-label', drama.title + ' · ' + episode.title);
     if (validPath(episode.poster, posterPath)) player.poster = episode.poster;
     else player.removeAttribute('poster');
@@ -111,6 +149,7 @@ function showDrama(drama, episodes) {
     }
     button.onclick = () => {
       select(index);
+      try { history.replaceState(null, '', '#episode-' + episode.number); } catch { /* Local preview. */ }
       if (player.getBoundingClientRect().top < 0) player.scrollIntoView({ block: 'center' });
     };
     buttons.push(button);
@@ -118,24 +157,33 @@ function showDrama(drama, episodes) {
   }
   player.onplay = player.onpause = update;
   player.onerror = () => { $('filmError').hidden = false; };
-  select(0);
   $('filmLink').hidden = $('drama').hidden = false;
+  function fromHash() {
+    const index = episodes.findIndex(ep => location.hash === '#episode-' + ep.number);
+    if (index !== -1) {
+      select(index);
+      player.scrollIntoView({ block: 'center' });
+    } else if (!selected) select(0);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 }
 
 async function loadGallery() {
-  const response = await fetch('./catalog.json', { credentials: 'omit', redirect: 'error' });
+  const response = await fetch('./catalog.json', { credentials: 'omit', redirect: 'error', cache: 'no-cache' });
   if (!response.ok) throw new Error('作品目录不可用');
   const data = await response.json();
   const books = Array.isArray(data.books) ? data.books.filter(book =>
     typeof book?.id === 'string' && /^[a-z0-9-]+$/.test(book.id) && book.title) : [];
   const episodes = Array.isArray(data.episodes) ? data.episodes.filter(ep => validPath(ep?.file, videoPath)) : [];
   if (books.length) {
-    books.forEach(addBook);
+    const hasEpisode = data.drama?.title && episodes.some(ep => Number(ep.number) === 1);
+    books.forEach(book => addBook(book, hasEpisode));
     $('bookCount').textContent = books.length + ' 部';
     $('bookLink').hidden = $('books').hidden = false;
   }
-  if (data.drama?.title && episodes.length) showDrama(data.drama, episodes);
-  $('status').hidden = !$('books').hidden || !$('drama').hidden;
+  $('status').hidden = Boolean(books.length || (data.drama?.title && episodes.length));
+  if (data.drama?.title && episodes.length) showDrama(data.drama, episodes, books.find(book => book.id === 'dujie'));
   if (!$('status').hidden) $('status').textContent = '暂无公开作品。';
   if (location.hash === '#drama' || location.hash === '#books') {
     const target = $(location.hash.slice(1));

@@ -1,6 +1,15 @@
 {
   "books": [
     {
+      "id": "dujie",
+      "title": "杀我的人，渡劫成功了",
+      "genre": "仙侠重生",
+      "description": "陆沉死了七年，再睁眼时，又跪在了当初挨剑的地方。他还没开口，持剑的人倒先问了句：“怎么又是你？”",
+      "words": 2977246,
+      "chapters": 1318,
+      "cover": "covers/dujie.jpg"
+    },
+    {
       "id": "spring",
       "title": "春夜不许误钟",
       "genre": "古风悬疑",
